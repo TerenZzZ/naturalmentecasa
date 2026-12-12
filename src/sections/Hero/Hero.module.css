@@ -1,0 +1,316 @@
+/*
+ * HERO
+ * Tutte le misure del gruppo tipografico sono espresse in "pixel della tavola" (--tu):
+ * i valori numerici sono quelli misurati su hero_landing_scavolini.png (1774×887).
+ *  - board: --tu = 1/1774 della larghezza → riproduce la tavola dedicata.
+ *  - frame: --tu = 1/1985 della larghezza → scala tipografica del concept (0,725 a 1439 px).
+ * Origine del gruppo: angolo alto-sinistro del maiuscolo dell'occhiello (x 650, y 195 sulla tavola).
+ */
+.hero {
+  container-type: inline-size;
+  container-name: hero;
+  padding-inline: var(--frame-inset);
+  margin-top: 21px;
+}
+
+.hero[data-variant='board'] {
+  padding: 0;
+  margin: 0;
+}
+
+.stage {
+  position: relative;
+}
+
+.media {
+  overflow: hidden;
+  border-radius: var(--r-frame);
+  background: #d9b99c;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  --tu: 1px;
+  --sq: calc(77 * var(--tu));
+  color: var(--c-anthracite);
+}
+
+/* ---------- Tipografia comune (in --tu) ---------- */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  font-size: calc(20.4 * var(--tu));
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.223em;
+  text-transform: uppercase;
+  color: var(--c-olive-eyebrow);
+  margin-top: calc(-0.16em);
+}
+
+.rule {
+  flex: none;
+  width: calc(80 * var(--tu));
+  position: relative;
+  top: calc(2.6 * var(--tu));
+  height: max(1px, calc(1 * var(--tu)));
+  margin-left: calc(22 * var(--tu));
+  background: currentColor;
+  opacity: 0.75;
+}
+
+.title {
+  margin-top: calc(34.4 * var(--tu));
+  margin-left: calc(-1 * var(--tu));
+  font-size: calc(68.7 * var(--tu));
+  line-height: calc(72 * var(--tu));
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--c-anthracite);
+}
+
+.lead {
+  margin-top: calc(23 * var(--tu));
+  margin-left: calc(9 * var(--tu));
+  font-size: calc(24.85 * var(--tu));
+  line-height: calc(32 * var(--tu));
+  font-weight: 400;
+  color: var(--c-text-muted);
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: calc(306 * var(--tu)) auto;
+  justify-items: start;
+  margin-top: calc(51.6 * var(--tu));
+  margin-left: calc(8 * var(--tu));
+}
+
+/* ---------- Azioni: quadrato + etichetta bicolore ---------- */
+.action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--sq);
+  min-width: 44px;
+  text-decoration: none;
+  --action-fill: var(--c-olive);
+}
+
+.square {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--sq);
+  height: var(--sq);
+  background: var(--action-fill);
+  transition: background-color var(--dur) var(--ease);
+}
+
+.label {
+  position: relative;
+  margin-left: calc(var(--sq) / 2);
+  font-size: calc(20 * var(--tu));
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--c-olive-ink);
+  background-image: linear-gradient(
+    90deg,
+    var(--c-white) 0,
+    var(--c-white) calc(var(--sq) / 2),
+    var(--c-olive-ink) calc(var(--sq) / 2)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.action:hover {
+  --action-fill: var(--c-olive-strong);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--c-olive-ink);
+  outline-offset: 4px;
+  --action-fill: var(--c-olive-strong);
+}
+
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .label {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* Colori forzati: niente gradiente ritagliato, etichetta leggibile nei colori di sistema */
+@media (forced-colors: active) {
+  .label {
+    background: none;
+    -webkit-text-fill-color: LinkText;
+    color: LinkText;
+  }
+
+  .square {
+    background: none;
+    border: 2px solid LinkText;
+  }
+}
+
+/* ---------- Tavola dedicata (solo vista di prova) ---------- */
+.hero[data-variant='board'] .media {
+  aspect-ratio: 2 / 1;
+  border-radius: 0;
+}
+
+.hero[data-variant='board'] .content {
+  --tu: calc(100cqw / 1774);
+  position: absolute;
+  left: calc(650 * var(--tu));
+  top: calc(195 * var(--tu));
+}
+
+/* ---------- Cornice home: testo sovrapposto alla scena ---------- */
+@container hero (min-width: 1180px) {
+  .hero[data-variant='frame'] .media {
+    /* taglio dedicato y 192–837 della scena: marchio e pouf interi (concept 2,84:1 → qui 2,75:1, +16 px a 1439) */
+    aspect-ratio: 1774 / 645;
+  }
+
+  .hero[data-variant='frame'] .img {
+    object-position: 50% 79.3%;
+  }
+
+  .hero[data-variant='frame'] .content {
+    --tu: calc(100cqw / 1985);
+    position: absolute;
+    left: calc(100cqw * 533 / 1439);
+    top: calc(100cqw * 68 / 1439);
+  }
+
+  /*
+   * Interlinee e azioni come nel concept (gruppo leggermente più compatto della tavola dedicata):
+   * scarti misurati sul concept a 1487 px e convertiti in --tu.
+   */
+  .hero[data-variant='frame'] .content {
+    --sq: calc(73 * var(--tu));
+  }
+
+  .hero[data-variant='frame'] .eyebrow {
+    letter-spacing: 0.2015em;
+  }
+
+  .hero[data-variant='frame'] .rule {
+    margin-left: calc(16.5 * var(--tu));
+  }
+
+  .hero[data-variant='frame'] .title {
+    margin-top: calc(29.6 * var(--tu));
+  }
+
+  .hero[data-variant='frame'] .actions {
+    margin-top: calc(43.3 * var(--tu));
+    margin-left: calc(17.7 * var(--tu));
+  }
+
+  /* leggibilità minima del paragrafo alle larghezze inferiori */
+  .hero[data-variant='frame'] .lead {
+    margin-top: calc(21 * var(--tu));
+    font-size: max(15px, calc(24.45 * var(--tu)));
+    line-height: max(20px, calc(32 * var(--tu)));
+  }
+}
+
+/* ---------- Schermi stretti: scena intera, testo sotto su avorio ---------- */
+@container hero (max-width: 1179.98px) {
+  .hero[data-variant='frame'] .media {
+    aspect-ratio: 2 / 1;
+    border-radius: var(--r-card);
+  }
+
+  .hero[data-variant='frame'] .content {
+    --sq: 56px;
+    padding: var(--sp-6) clamp(4px, 2vw, 24px) 0;
+  }
+
+  .hero[data-variant='frame'] .eyebrow {
+    font-size: 13px;
+    margin-top: 0;
+  }
+
+  .hero[data-variant='frame'] .rule {
+    width: 56px;
+    height: 1px;
+    margin-left: 16px;
+  }
+
+  .hero[data-variant='frame'] .title {
+    margin: var(--sp-4) 0 0;
+    font-size: clamp(2.125rem, 1.35rem + 3.4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .hero[data-variant='frame'] .lead {
+    margin: var(--sp-4) 0 0;
+    max-width: 36em;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  .hero[data-variant='frame'] .line {
+    display: inline;
+    white-space: normal;
+  }
+
+  .hero[data-variant='frame'] .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4) var(--sp-7);
+    margin: var(--sp-6) 0 0;
+  }
+
+  .hero[data-variant='frame'] .label {
+    font-size: 15px;
+  }
+}
+
+@container hero (max-width: 767.98px) {
+  .hero[data-variant='frame'] .media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .hero[data-variant='frame'] .img {
+    object-position: 0% 50%;
+  }
+}
+
+@container hero (max-width: 479.98px) {
+  .hero[data-variant='frame'] .media {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--r-md);
+  }
+
+  .hero[data-variant='frame'] .img {
+    object-position: 4% 50%;
+  }
+
+  .hero[data-variant='frame'] .actions {
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+}

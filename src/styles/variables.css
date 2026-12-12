@@ -1,0 +1,62 @@
+/*
+ * Design token NaturalmenteCasa.
+ * Colori campionati in sRGB dai PNG approvati (zone uniformi). Unica fonte per palette,
+ * tipografia, spazi e raggi: i moduli CSS usano solo queste variabili.
+ */
+:root {
+  /* Palette */
+  --c-ivory: #f9f4ef;          /* fondo pagina */
+  --c-ivory-deep: #f2e9dd;     /* voce attiva fascia categorie */
+  --c-olive: #68641e;          /* quadrati azioni, accento */
+  --c-olive-strong: #5b5817;   /* pillola header, hover */
+  --c-olive-ink: #3d3b0c;      /* testo oliva su fondo chiaro (AA) */
+  --c-olive-eyebrow: #575410;  /* occhielli: corretto da #68641e per contrasto AA */
+  --c-anthracite: #1d1c19;     /* titoli */
+  --c-text: #2b2a27;           /* testo corrente / nav */
+  --c-text-muted: #4f4e4b;     /* paragrafi (corretto da #72716e per contrasto AA) */
+  --c-wood: #8a5a2e;           /* icone lineari */
+  --c-rule: #e6dacc;           /* filetti e divisori */
+  --c-white: #ffffff;
+
+  /* Tipografia */
+  --font-sans: 'Montserrat Variable', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Layout (misure del concept a 1487 px) */
+  --page-max: 1352px;
+  --page-pad: clamp(20px, 5.3vw, 79px);
+  /* il concept ha un margine destro più stretto (x 1430 su 1487) per testata e fascia */
+  --page-pad-end: clamp(20px, 3.83vw, 57px);
+  --header-h: 63px;
+  --frame-inset: clamp(12px, 1.62vw, 24px);
+
+  /* Spazi */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 72px;
+  --sp-9: 104px;
+
+  /* Raggi */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-card: 20px;
+  --r-frame: 24px;
+  --r-pill: 999px;
+
+  /* Movimento */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 200ms;
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px var(--c-ivory), 0 0 0 4px var(--c-olive-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur: 0ms;
+  }
+}

@@ -1,0 +1,129 @@
+.section {
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
+  margin-inline: auto;
+  padding: var(--sp-8) var(--page-pad);
+  border-top: 1px solid var(--c-rule);
+}
+
+.head {
+  max-width: 640px;
+  margin-bottom: var(--sp-8);
+}
+
+.eyebrow,
+.kicker {
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-olive-eyebrow);
+}
+
+.title {
+  margin-top: var(--sp-4);
+  font-size: clamp(30px, 2.2vw + 14px, 42px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--c-anthracite);
+}
+
+.list {
+  display: grid;
+  gap: var(--sp-9);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: clamp(var(--sp-6), 5vw, var(--sp-9));
+  scroll-margin-top: calc(var(--header-h) + var(--sp-6));
+}
+
+.item:focus {
+  outline: none;
+}
+
+.item[data-reverse] .media {
+  order: 2;
+}
+
+.media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-card);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  max-width: 520px;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.kickerIcon {
+  color: var(--c-wood);
+}
+
+.heading {
+  margin-top: var(--sp-4);
+  font-size: clamp(24px, 1.2vw + 14px, 30px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--c-anthracite);
+}
+
+.text {
+  margin-top: var(--sp-4);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--c-text-muted);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 44px;
+  margin-top: var(--sp-5);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--c-olive-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.cta:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (max-width: 899px) {
+  .item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .item[data-reverse] .media {
+    order: 0;
+  }
+
+  .list {
+    gap: var(--sp-8);
+  }
+
+  .head {
+    margin-bottom: var(--sp-7);
+  }
+}

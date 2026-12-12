@@ -1,0 +1,238 @@
+/*
+ * Ispirazione e progetti — concept: colonna editoriale da x≈67, riquadri da x≈523, y≈764,
+ * alti ≈265 px, distanza 12–14 px, raggio ≈20 px. Quattro schede in una fila scorrevole che
+ * arriva al bordo della finestra: la quarta si intravede ed è raggiungibile con controlli,
+ * tastiera (Tab) e scorrimento touch.
+ */
+.section {
+  --gutter: max(var(--page-pad), calc((100vw - var(--page-max)) / 2));
+  display: grid;
+  grid-template-columns: 456px minmax(0, 1fr);
+  padding: 37px 0 var(--sp-8) calc(var(--gutter) - 12px);
+}
+
+.intro {
+  padding-top: 6px;
+  padding-right: var(--sp-6);
+}
+
+.eyebrow {
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  color: var(--c-olive-eyebrow);
+}
+
+.title {
+  max-width: 400px;
+  margin-top: 22px;
+  font-size: 39px;
+  line-height: 42.5px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--c-anthracite);
+}
+
+.text {
+  max-width: 400px;
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 19.5px;
+  color: var(--c-text-muted);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  height: 44px;
+  margin-top: 20px;
+  margin-left: -3px;
+  padding: 0 21px 0 24px;
+  border: 1.5px solid var(--c-olive);
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-olive-ink);
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.button:hover {
+  background: var(--c-olive);
+  color: var(--c-white);
+}
+
+.rowWrap {
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  gap: 13px;
+  margin: -6px 0 0;
+  padding: 6px var(--gutter) 6px 6px;
+  margin-left: -6px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 6px var(--gutter);
+  scrollbar-width: none;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.cardItem {
+  flex: 0 0 296px;
+  scroll-snap-align: start;
+}
+
+.card {
+  position: relative;
+  display: block;
+  height: 265px;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  color: var(--c-white);
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.card:focus-visible {
+  outline: 3px solid var(--c-olive-ink);
+  outline-offset: 3px;
+}
+
+.cardImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease);
+}
+
+.card:hover .cardImg {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .cardImg {
+    transform: none;
+  }
+}
+
+/* sfumatura discreta in basso per la leggibilità del testo bianco */
+.cardShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(34 22 11 / 0.8) 0%, rgb(34 22 11 / 0.6) 30%, rgb(34 22 11 / 0.22) 48%, rgb(34 22 11 / 0) 66%);
+}
+
+.cardBody {
+  position: absolute;
+  left: 30px;
+  right: 22px;
+  bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 20px;
+  line-height: 23px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+.cardSummary {
+  margin-top: 7px;
+  font-size: 13px;
+  line-height: 16.5px;
+}
+
+.cardArrow {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: -1px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+  margin-top: var(--sp-4);
+  padding-right: var(--gutter);
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--c-olive);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-olive-ink);
+  cursor: pointer;
+}
+
+.control:hover:not(:disabled) {
+  background: var(--c-olive);
+  color: var(--c-white);
+}
+
+.control:disabled {
+  border-color: var(--c-rule);
+  color: #8d8a83;
+  cursor: default;
+}
+
+@media (max-width: 899px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--sp-6);
+    padding: var(--sp-7) 0 var(--sp-8);
+  }
+
+  .intro {
+    padding-inline: var(--gutter);
+  }
+
+  .title {
+    font-size: clamp(30px, 6vw, 40px);
+    line-height: 1.1;
+  }
+
+  .row {
+    padding-left: var(--gutter);
+    margin-left: 0;
+    scroll-padding-inline: var(--gutter);
+  }
+
+  .cardItem {
+    flex-basis: min(78vw, 340px);
+  }
+
+  .card {
+    height: auto;
+    aspect-ratio: 1.12;
+  }
+}

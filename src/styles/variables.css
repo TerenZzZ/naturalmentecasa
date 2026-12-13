@@ -50,6 +50,9 @@
   /* Movimento */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 200ms;
+  /* riempimento delle azioni hero (quadrato che si allarga a tutto il pulsante) */
+  --ease-fill: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fill: 450ms;
 
   /* Focus */
   --focus-ring: 0 0 0 2px var(--c-ivory), 0 0 0 4px var(--c-olive-ink);
@@ -58,5 +61,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur: 0ms;
+    --dur-fill: 0ms;
   }
 }

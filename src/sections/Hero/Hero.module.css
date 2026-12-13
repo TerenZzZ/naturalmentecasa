@@ -96,15 +96,22 @@
   margin-left: calc(8 * var(--tu));
 }
 
-/* ---------- Azioni: quadrato + etichetta bicolore ---------- */
+/*
+ * ---------- Azioni: quadrato + etichetta bicolore ----------
+ * A riposo il quadrato copre la prima metà dell'etichetta; al passaggio (o al focus) si allarga
+ * fino a riempire tutto il pulsante e la scritta diventa interamente bianca.
+ * Sincronia: il pulsante ha a destra un margine di --sq/2, quindi il quadrato cresce di
+ * esattamente L (larghezza dell'etichetta), come la parte bianca del testo
+ * (da --sq/2 a 100% + --sq/2): stessi tempi e stessa curva → il bordo coincide in ogni istante.
+ */
 .action {
   position: relative;
   display: inline-flex;
   align-items: center;
   min-height: var(--sq);
   min-width: 44px;
+  padding-right: calc(var(--sq) / 2);
   text-decoration: none;
-  --action-fill: var(--c-olive);
 }
 
 .square {
@@ -113,8 +120,8 @@
   top: 0;
   width: var(--sq);
   height: var(--sq);
-  background: var(--action-fill);
-  transition: background-color var(--dur) var(--ease);
+  background: var(--c-olive);
+  transition: width var(--dur-fill) var(--ease-fill);
 }
 
 .label {
@@ -127,25 +134,30 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--c-olive-ink);
-  background-image: linear-gradient(
-    90deg,
-    var(--c-white) 0,
-    var(--c-white) calc(var(--sq) / 2),
-    var(--c-olive-ink) calc(var(--sq) / 2)
-  );
+  /* strato bianco che si allarga sopra il fondo oliva scuro, entrambi ritagliati sul testo */
+  background-color: var(--c-olive-ink);
+  background-image: linear-gradient(var(--c-white), var(--c-white));
+  background-repeat: no-repeat;
+  background-size: calc(var(--sq) / 2) 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  transition: background-size var(--dur-fill) var(--ease-fill);
 }
 
-.action:hover {
-  --action-fill: var(--c-olive-strong);
+.action:hover .square,
+.action:focus-visible .square {
+  width: 100%;
+}
+
+.action:hover .label,
+.action:focus-visible .label {
+  background-size: calc(100% + var(--sq) / 2) 100%;
 }
 
 .action:focus-visible {
   outline: 2px solid var(--c-olive-ink);
   outline-offset: 4px;
-  --action-fill: var(--c-olive-strong);
 }
 
 @supports not ((background-clip: text) or (-webkit-background-clip: text)) {

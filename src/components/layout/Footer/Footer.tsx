@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { categories } from '@/data/categories'
+import { photoCredits } from '@/data/categories'
 import { mainNav, site } from '@/data/site'
 import styles from './Footer.module.css'
 
@@ -25,9 +25,9 @@ export default function Footer() {
         <div className={styles.credits}>
           <p className={styles.creditsTitle}>Crediti fotografici</p>
           <ul role="list">
-            {categories.map((c) => (
-              <li key={c.id}>
-                {c.title}:{' '}
+            {photoCredits.map((c) => (
+              <li key={c.label}>
+                {c.label}:{' '}
                 <a href={c.credit.sourceUrl} rel="noopener" target="_blank">
                   {c.credit.author}<span className="visually-hidden"> (si apre in una nuova scheda)</span>
                 </a>{' '}

@@ -25,8 +25,11 @@ Comandi: `npm run dev` · `build` (tipi + build) · `lint` · `preview` · `imag
 
 - Clean Code, DRY, KISS, YAGNI. SOLID dove ha senso in React: componenti a responsabilità singola,
   composizione invece di ereditarietà, dati passati per props tipizzate.
-- Separazione netta: dati in `src/data/` (unica fonte: `categories.ts` alimenta fascia, riquadri, schede,
-  menu, ricerca e modulo), sezioni in `src/sections/`, componenti riusabili in `src/components/`.
+- Separazione netta: dati in `src/data/` (unica fonte: `categories.ts` alimenta fascia, riquadri, capitoli,
+  menu, ricerca, modulo e crediti), sezioni in `src/sections/`, componenti riusabili in `src/components/`.
+- Offerta su due livelli: ambienti (Interni, Esterni) → famiglie di prodotto. Solo famiglie confermate dal
+  cliente; le destinazioni passano da `environmentAnchor` / `familyAnchor`, da sostituire con le pagine
+  dedicate quando il sito diventerà multipagina (e-commerce): niente link scritti a mano nei componenti.
 - Niente astrazioni speculative né codice morto; ogni modulo deve restare facile da estendere e da rimuovere.
 - Dipendenze solo se strettamente necessarie: valuta prima CSS e piattaforma nativa, poi peso e licenza.
 - Debito tecnico: segnalalo quando lo incontri, non introdurne di nuovo; i compromessi vanno commentati nel codice.
@@ -39,8 +42,13 @@ Comandi: `npm run dev` · `build` (tipi + build) · `lint` · `preview` · `imag
 - Fedeltà ai PNG approvati: la hero dedicata vale per l'interno della hero, il concept per il resto.
 - Design system centralizzato in `src/styles/variables.css`: palette, tipografia, spazi, raggi, tempi e curve.
   Nei moduli CSS niente colori, raggi o durate scritti a mano; un nuovo valore diventa prima un token.
-- Palette approvata (avorio, oliva, antracite e derivati): non introdurre colori fuori palette; le correzioni
-  per contrasto si documentano nel token.
+- Palette "legno" (dal 17/12/2026, sostituisce l'avorio): superfici rovere chiaro / sabbia / greige
+  (`--c-surface-raised`, `--c-surface`, `--c-bg`, `--c-hover`, `--c-surface-contrast`), accenti oliva e legno
+  del marchio, antracite per i titoli. Non introdurre colori fuori palette; usa i token semantici, non i
+  valori; le correzioni per contrasto si documentano nel token.
+- Capitoli della pagina: si distinguono con superfici alternate e il segno di capitolo (numero + filetto con
+  tratto legno), non con filetti anonimi o decorazioni prive di funzione. Testo su foto: velatura legata al
+  blocco di testo, contrasto misurato sul caso peggiore.
 - Allineamenti e spaziature misurati, non a occhio; nella hero le misure sono in pixel della tavola (`--tu`).
 - Responsive da 360 a 1920 px, nessuno scorrimento orizzontale della pagina, testo mai illeggibile.
 - Accessibilità WCAG 2.2 AA: un solo H1, contrasto AA, focus visibile, uso completo da tastiera (Escape e
@@ -65,6 +73,12 @@ Comandi: `npm run dev` · `build` (tipi + build) · `lint` · `preview` · `imag
 - Paragrafo e occhiello della hero scuriti rispetto ai PNG per il contrasto AA.
 - Azioni hero: in hover/focus il quadrato oliva si allarga a tutto il pulsante e la scritta diventa bianca.
 - Dati aziendali mancanti restano vuoti e nascosti finché il cliente non li conferma.
+- Fascia categorie raggruppata per ambiente (Interni / Esterni) invece delle voci allo stesso livello; nessuna
+  voce evidenziata a riposo (il concept evidenzia la prima); la voce selezionata è il capitolo in vista o
+  l'ultimo raggiunto. L'hover è solo un contorno, distinto dalla selezione.
+- "Ispirazione e progetti": due grandi riquadri Interni / Esterni al posto della fila scorrevole del concept.
+- Fondo pagina nella palette "legno" invece dell'avorio dei PNG (hero e header invariati nella composizione).
+- Offset delle ancore: un'unica regola (`--anchor-offset` in `html { scroll-padding-top }`), niente `scroll-margin` nelle sezioni.
 
 ## Metodo di lavoro
 

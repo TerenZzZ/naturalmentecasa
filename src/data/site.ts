@@ -1,7 +1,7 @@
-import { categories, categoryAnchor } from '@/data/categories'
+import { environmentAnchor, environments, families, familyAnchor } from '@/data/categories'
 import type { NavEntry } from '@/types'
 
-/** Ancore delle sezioni della home. */
+/** Ancore delle sezioni della home (gli ambienti usano environmentAnchor: #interni, #esterni). */
 export const SECTION = {
   main: 'contenuto',
   categories: 'categorie',
@@ -31,13 +31,12 @@ export const site = {
 export const mainNav: NavEntry[] = [
   {
     label: 'Prodotti',
-    items: categories.map((c) => ({ label: c.title, href: hashLink(categoryAnchor(c.id)) })),
+    items: families.map((f) => ({ label: f.title, href: hashLink(familyAnchor(f.id)) })),
   },
   {
     label: 'Soluzioni',
     items: [
-      { label: 'Per gli interni', href: hashLink(categoryAnchor('interni')) },
-      { label: 'Per gli esterni', href: hashLink(categoryAnchor('esterni')) },
+      ...environments.map((e) => ({ label: `Per gli ${e.title.toLowerCase()}`, href: hashLink(environmentAnchor(e.id)) })),
       { label: 'Su misura: richiedi una consulenza', href: hashLink(SECTION.contact) },
     ],
   },
@@ -48,15 +47,24 @@ export const mainNav: NavEntry[] = [
   { label: 'Contatti', href: hashLink(SECTION.contact) },
 ]
 
-/** Voci indicizzate dalla ricerca del sito (solo contenuti realmente presenti in pagina). */
+/**
+ * Voci indicizzate dalla ricerca del sito (solo contenuti realmente presenti in pagina).
+ * Le famiglie precedono gli ambienti: a parità di pertinenza vince la destinazione più specifica.
+ */
 export const searchIndex = [
-  ...categories.map((c) => ({
-    title: c.title,
-    keywords: `${c.summary} ${c.bandLabel.join(' ')} ${c.detail.heading} ${c.keywords.join(' ')}`,
-    text: c.detail.paragraphs.join(' '),
-    href: hashLink(categoryAnchor(c.id)),
+  ...families.map((f) => ({
+    title: f.title,
+    keywords: `${f.chapterTitle} ${f.bandLabel.join(' ')} ${f.keywords.join(' ')}`,
+    text: f.text,
+    href: hashLink(familyAnchor(f.id)),
   })),
-  { title: 'Ispirazione e progetti', keywords: 'progetti idee ispirazione', text: 'La bellezza della natura, ogni giorno.', href: hashLink(SECTION.inspiration) },
+  ...environments.map((e) => ({
+    title: e.title,
+    keywords: `${e.summary} ${families.filter((f) => f.environment === e.id).map((f) => f.title).join(' ')}`,
+    text: e.intro,
+    href: hashLink(environmentAnchor(e.id)),
+  })),
+  { title: 'Ispirazione e progetti', keywords: 'progetti idee ispirazione ambienti dentro fuori casa', text: 'Il legno, dentro e fuori casa.', href: hashLink(SECTION.inspiration) },
   { title: 'Chi siamo', keywords: 'azienda chi siamo', text: site.description, href: hashLink(SECTION.about) },
   { title: 'Richiedi una consulenza', keywords: 'contatti preventivo consulenza su misura', text: '', href: hashLink(SECTION.contact) },
 ]

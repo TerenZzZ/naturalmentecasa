@@ -1,48 +1,62 @@
 import { Link } from 'react-router'
-import { categories, categoryAnchor } from '@/data/categories'
-import { SECTION } from '@/data/site'
-import ResponsiveImage from '@/components/ui/ResponsiveImage/ResponsiveImage'
+import { environmentAnchor, environments, familiesOf, familyAnchor } from '@/data/categories'
+import { SECTION, hashLink } from '@/data/site'
 import Icon from '@/components/ui/Icon/Icon'
+import FamilyChapter from './FamilyChapter'
+import { chapterNumber } from './chapterNumber'
 import styles from './Products.module.css'
 
-/** Schede di dettaglio in pagina (in assenza di pagine prodotto dedicate). */
+/**
+ * Capitoli dell'offerta: uno per ambiente, ciascuno aperto da un'intestazione con indice delle
+ * famiglie e seguito dai capitoli delle famiglie. Superfici alternate (fondo pagina per gli Interni,
+ * superficie di contrasto per gli Esterni) segnano il passaggio fra i due ambienti.
+ * In attesa di pagine dedicate (/interni, /interni/boiserie…), è il "secondo livello" della navigazione.
+ */
 export default function Products() {
   return (
-    <section id={SECTION.products} className={styles.section} aria-labelledby="prodotti-title">
-      <div className={styles.head}>
-        <p className={styles.eyebrow}>Prodotti e soluzioni</p>
-        <h2 id="prodotti-title" className={styles.title}>Il legno, dentro e fuori casa.</h2>
-      </div>
-      <div className={styles.list}>
-        {categories.map((c, i) => (
-          <article
-            key={c.id}
-            id={categoryAnchor(c.id)}
-            className={styles.item}
-            data-reverse={i % 2 === 1 || undefined}
-            aria-labelledby={`${c.id}-title`}
+    <div id={SECTION.products} className={styles.products}>
+      {environments.map((env, envIndex) => {
+        const titleId = `${env.id}-title`
+        const envFamilies = familiesOf(env.id)
+        return (
+          <section
+            key={env.id}
+            id={environmentAnchor(env.id)}
+            className={styles.environment}
+            data-tone={envIndex % 2 === 0 ? 'base' : 'contrast'}
+            aria-labelledby={titleId}
             tabIndex={-1}
           >
-            <div className={styles.media}>
-              <ResponsiveImage image={c.image} className={styles.img} sizes="(max-width: 899px) 100vw, 46vw" />
-            </div>
-            <div className={styles.body}>
-              <p className={styles.kicker}>
-                <Icon name={c.icon} size={28} strokeWidth={2.2} className={styles.kickerIcon} />
-                {c.title}
+            <header className={styles.opener}>
+              <p className={styles.marker} aria-hidden="true">
+                <span className={styles.markerNumber}>{chapterNumber(envIndex + 1)}</span>
+                <span className={styles.markerRule} />
               </p>
-              <h3 id={`${c.id}-title`} className={styles.heading}>{c.detail.heading}</h3>
-              {c.detail.paragraphs.map((p) => (
-                <p key={p.slice(0, 24)} className={styles.text}>{p}</p>
+              <h2 id={titleId} className={styles.envTitle}>{env.title}</h2>
+              <div className={styles.openerBody}>
+                <p className={styles.envIntro}>{env.intro}</p>
+                <ul className={styles.index} role="list" aria-label={`Famiglie di prodotto per gli ${env.title.toLowerCase()}`}>
+                  {envFamilies.map((f, i) => (
+                    <li key={f.id}>
+                      <Link to={hashLink(familyAnchor(f.id))} className={styles.indexLink}>
+                        <span className={styles.indexNumber} aria-hidden="true">{chapterNumber(i + 1)}</span>
+                        <span className={styles.indexLabel}>{f.title}</span>
+                        <Icon name="arrow-right" size={18} strokeWidth={1.6} className={styles.indexArrow} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </header>
+
+            <div className={styles.chapters}>
+              {envFamilies.map((f, i) => (
+                <FamilyChapter key={f.id} family={f} environment={env} position={i} />
               ))}
-              <Link className={styles.cta} to={{ pathname: '/', search: `?interesse=${c.id}`, hash: SECTION.contact }}>
-                Richiedi una consulenza<span className="visually-hidden"> per {c.title.toLowerCase()}</span>
-                <Icon name="arrow-right" size={18} strokeWidth={1.8} />
-              </Link>
             </div>
-          </article>
-        ))}
-      </div>
-    </section>
+          </section>
+        )
+      })}
+    </div>
   )
 }

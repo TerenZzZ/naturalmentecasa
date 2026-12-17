@@ -1,59 +1,189 @@
-.section {
-  max-width: calc(var(--page-max) + 2 * var(--page-pad));
-  margin-inline: auto;
-  padding: var(--sp-8) var(--page-pad);
-  border-top: 1px solid var(--c-rule);
+/*
+ * Capitoli dell'offerta.
+ * Ogni ambiente è un capitolo a tutta larghezza con la propria superficie (fondo pagina / contrasto)
+ * e si apre con un segno architettonico: numero di capitolo e filetto con un tratto color legno,
+ * come una quota di progetto. Le famiglie seguono con composizioni alternate.
+ */
+.environment {
+  padding-block: clamp(var(--sp-8), 9vw, var(--sp-10));
 }
 
-.head {
-  max-width: 640px;
-  margin-bottom: var(--sp-8);
+.environment[data-tone='contrast'] {
+  background: var(--c-surface-contrast);
 }
 
-.eyebrow,
-.kicker {
-  font-size: 13px;
-  line-height: 1.2;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--c-olive-eyebrow);
-}
-
-.title {
-  margin-top: var(--sp-4);
-  font-size: clamp(30px, 2.2vw + 14px, 42px);
-  line-height: 1.08;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--c-anthracite);
-}
-
-.list {
-  display: grid;
-  gap: var(--sp-9);
-}
-
-.item {
-  display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  align-items: center;
-  gap: clamp(var(--sp-6), 5vw, var(--sp-9));
-  scroll-margin-top: calc(var(--header-h) + var(--sp-6));
-}
-
-.item:focus {
+.environment:focus {
   outline: none;
 }
 
-.item[data-reverse] .media {
-  order: 2;
+.opener,
+.chapters {
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+/* ---------- Apertura del capitolo ---------- */
+.opener {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas:
+    'marker marker'
+    'title body';
+  column-gap: clamp(var(--sp-6), 5vw, var(--sp-9));
+  margin-bottom: clamp(var(--sp-8), 8vw, var(--sp-9));
+}
+
+.marker {
+  grid-area: marker;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--c-olive-eyebrow);
+}
+
+/* filetto con il primo tratto color legno: segna l'inizio del capitolo */
+.markerRule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--c-wood) 0 var(--sp-8), var(--c-rule) var(--sp-8));
+}
+
+.envTitle {
+  grid-area: title;
+  margin-top: var(--sp-6);
+  font-size: clamp(56px, 6.4vw, 104px);
+  line-height: 0.95;
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  color: var(--c-anthracite);
+}
+
+.openerBody {
+  grid-area: body;
+  align-self: end;
+  margin-top: var(--sp-6);
+}
+
+.envIntro {
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--c-text-muted);
+}
+
+/* Indice delle famiglie: il secondo livello della navigazione */
+.index {
+  margin-top: var(--sp-6);
+}
+
+.index li {
+  border-top: 1px solid var(--c-rule);
+}
+
+.index li:last-child {
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.indexLink {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-height: 56px;
+  color: var(--c-anthracite);
+  text-decoration: none;
+}
+
+.indexNumber {
+  flex: none;
+  width: 2.4em;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--c-olive-eyebrow);
+}
+
+.indexLabel {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+
+.indexArrow {
+  flex: none;
+  color: var(--c-olive-ink);
+  transition: transform var(--dur) var(--ease);
+}
+
+.indexLink:hover .indexLabel,
+.indexLink:focus-visible .indexLabel {
+  text-decoration-color: currentColor;
+}
+
+.indexLink:hover .indexArrow,
+.indexLink:focus-visible .indexArrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Capitoli delle famiglie ---------- */
+.chapters {
+  display: grid;
+  gap: clamp(var(--sp-8), 9vw, var(--sp-10));
+}
+
+.chapter {
+  display: grid;
+  grid-template-areas: 'media body';
+  align-items: center;
+  column-gap: clamp(var(--sp-6), 5vw, var(--sp-9));
+}
+
+.chapter:focus {
+  outline: none;
+}
+
+/* foto orizzontale: riquadro ampio; foto verticale: riquadro stretto e testo con più respiro */
+.chapter[data-shape='landscape'] {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.chapter[data-shape='portrait'] {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.chapter[data-reverse] {
+  grid-template-areas: 'body media';
+}
+
+.chapter[data-shape='landscape'][data-reverse] {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.chapter[data-shape='portrait'][data-reverse] {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
 
 .media {
-  aspect-ratio: 4 / 3;
+  grid-area: media;
   overflow: hidden;
   border-radius: var(--r-card);
+}
+
+.chapter[data-shape='landscape'] .media {
+  aspect-ratio: 3 / 2;
+}
+
+.chapter[data-shape='portrait'] .media {
+  aspect-ratio: 4 / 5;
 }
 
 .img {
@@ -63,13 +193,25 @@
 }
 
 .body {
-  max-width: 520px;
+  grid-area: body;
+  max-width: 480px;
+}
+
+/* nella colonna ampia il testo si stacca dalla foto invece di aderirle */
+.chapter[data-shape='portrait'] .body {
+  justify-self: center;
 }
 
 .kicker {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-olive-eyebrow);
 }
 
 .kickerIcon {
@@ -78,17 +220,18 @@
 
 .heading {
   margin-top: var(--sp-4);
-  font-size: clamp(24px, 1.2vw + 14px, 30px);
-  line-height: 1.15;
+  font-size: clamp(30px, 1.6vw + 16px, 44px);
+  line-height: 1.06;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   color: var(--c-anthracite);
+  text-wrap: balance;
 }
 
 .text {
   margin-top: var(--sp-4);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.65;
   color: var(--c-text-muted);
 }
 
@@ -106,24 +249,54 @@
   text-underline-offset: 6px;
 }
 
-.cta:hover {
+.cta:hover,
+.cta:focus-visible {
   text-decoration-thickness: 2px;
 }
 
+/* ---------- Schermi stretti: tutto in colonna, foto prima del testo ---------- */
 @media (max-width: 899px) {
-  .item {
+  .opener {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'marker'
+      'title'
+      'body';
   }
 
-  .item[data-reverse] .media {
-    order: 0;
+  .chapter,
+  .chapter[data-reverse],
+  .chapter[data-shape='landscape'],
+  .chapter[data-shape='portrait'],
+  .chapter[data-shape='landscape'][data-reverse],
+  .chapter[data-shape='portrait'][data-reverse] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'media'
+      'body';
+    row-gap: var(--sp-5);
   }
 
-  .list {
-    gap: var(--sp-8);
+  .chapter[data-shape='portrait'] .body {
+    justify-self: start;
   }
 
-  .head {
-    margin-bottom: var(--sp-7);
+  /* a tutta larghezza il 4:5 sarebbe alto quasi quanto lo schermo */
+  .chapter[data-shape='portrait'] .media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .body {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 599px) {
+  .chapter[data-shape='portrait'] .media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .envIntro {
+    font-size: 17px;
   }
 }

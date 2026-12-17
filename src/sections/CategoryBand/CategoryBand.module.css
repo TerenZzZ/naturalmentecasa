@@ -1,50 +1,111 @@
-/* Fascia categorie: concept y≈591–727, voce attiva ≈248×82 px raggio ≈16, divisori sottili alti ≈40 px. */
+/*
+ * Fascia categorie: icone lineari color legno, divisori sottili alti ≈40 px e voce selezionata
+ * arrotondata (concept y≈591–727), organizzate in due gruppi con il nome dell'ambiente come
+ * occhiello seguito da un filetto: la gerarchia Interni / Esterni si legge prima delle voci.
+ */
 .band {
   max-width: calc(var(--page-max) + 2 * var(--page-pad));
   margin-inline: auto;
-  padding: 29px var(--page-pad-end) 25px var(--page-pad);
+  padding: 30px var(--page-pad-end) 26px var(--page-pad);
+}
+
+.groups {
+  display: flex;
+  gap: var(--sp-7);
+  margin: 0;
+}
+
+/* larghezza proporzionale al numero di voci (impostato dal componente in --count) */
+.group {
+  flex: var(--count, 1) 1 0;
+  min-width: 0;
+}
+
+/* Nome dell'ambiente: occhiello + filetto architettonico che delimita il gruppo */
+.groupLink {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--c-olive-eyebrow);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 5px;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+
+.groupLink::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--c-rule);
+}
+
+.groupLink:hover,
+.groupLink:focus-visible {
+  text-decoration-color: currentColor;
 }
 
 .list {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   margin: 0;
 }
 
 .item {
+  flex: 1;
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
-/* lo spazio fra due voci contiene un divisore centrato */
-.item:not(:last-child) {
-  flex: 1;
-}
-
-.item:not(:last-child)::after {
+/* divisore sottile fra due voci dello stesso gruppo */
+.item + .item::before {
   content: '';
-  flex: 1;
-  min-width: 24px;
+  flex: none;
+  width: 1px;
   height: 40px;
-  background: linear-gradient(var(--c-rule), var(--c-rule)) center / 1px 100% no-repeat;
+  margin-right: var(--sp-3);
+  background: var(--c-rule);
 }
 
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 22px;
-  height: 82px;
-  padding: 0 clamp(16px, 3vw, 44px);
+  gap: 18px;
+  height: 76px;
+  padding: 0 var(--sp-4);
+  margin-left: calc(-1 * var(--sp-4));
   border-radius: var(--r-md);
   color: var(--c-anthracite);
   text-decoration: none;
-  transition: background-color var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
 
-.link[data-active],
+.item + .item .link {
+  margin-left: 0;
+}
+
+/* Passaggio del cursore: solo un contorno sottile, la voce non sembra selezionata */
 .link:hover {
-  background: var(--c-ivory-deep);
+  box-shadow: inset 0 0 0 1px var(--c-rule-strong);
+}
+
+/* Voce selezionata (capitolo in vista o ultimo raggiunto): superficie chiara sollevata */
+.link[data-selected] {
+  background: var(--c-surface-raised);
+  box-shadow: inset 0 0 0 1px var(--c-rule);
+}
+
+@media (forced-colors: active) {
+  .link[data-selected] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
 }
 
 .icon {
@@ -61,38 +122,57 @@
   white-space: nowrap;
 }
 
-@media (max-width: 1100px) {
+/* Sotto i 1300 px i due gruppi si impilano, ciascuno su una riga (a 1240 la riga unica sforava) */
+@media (max-width: 1299px) {
+  .groups {
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+}
+
+@media (max-width: 760px) {
   .list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--sp-2);
   }
 
-  .item:not(:last-child)::after {
+  .item + .item::before {
     display: none;
   }
 
-  .link {
+  .link,
+  .item + .item .link {
     width: 100%;
+    height: 64px;
+    margin-left: 0;
+    padding: 0 var(--sp-3);
+    gap: var(--sp-3);
+  }
+
+  .icon {
+    width: 40px;
+    height: 30px;
   }
 }
 
 @media (max-width: 520px) {
   .band {
-    padding-block: var(--sp-5);
+    padding-block: var(--sp-4) var(--sp-5);
   }
 
   .list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
   }
 
-  .link {
-    height: 68px;
-    gap: var(--sp-4);
+  .link,
+  .item + .item .link {
+    height: 56px;
   }
 
-  .icon {
-    width: 48px;
-    height: 36px;
+  .label {
+    flex-direction: row;
+    gap: 0.3em;
   }
 }

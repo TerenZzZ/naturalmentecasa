@@ -2,6 +2,7 @@ import { forwardRef, useId, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { searchIndex } from '@/data/site'
 import Icon from '@/components/ui/Icon/Icon'
+import { closeOnBackdrop } from './closeOnBackdrop'
 import styles from './Header.module.css'
 
 const normalize = (s: string) =>
@@ -32,7 +33,13 @@ const SearchDialog = forwardRef<HTMLDialogElement>(function SearchDialog(_, ref)
   }
 
   return (
-    <dialog ref={ref} className={styles.dialog} aria-labelledby={titleId} onClose={() => setQuery('')}>
+    <dialog
+      ref={ref}
+      className={styles.dialog}
+      aria-labelledby={titleId}
+      onClose={() => setQuery('')}
+      onClick={closeOnBackdrop}
+    >
       <div className={styles.dialogHead}>
         <h2 id={titleId} className={styles.dialogTitle}>Cerca nel sito</h2>
         <button type="button" className={styles.iconButton} onClick={close} aria-label="Chiudi la ricerca">

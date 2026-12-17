@@ -8,8 +8,16 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + var(--sp-4));
+  /* unica regola per tutte le ancore: le sezioni non aggiungono scroll-margin, altrimenti gli scarti si sommano */
+  scroll-padding-top: var(--anchor-offset);
+  /* la barra di scorrimento resta riservata: bloccare lo scorrimento sotto un dialogo non sposta il layout */
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
+}
+
+/* con un dialogo modale aperto (ricerca, menu compatto) la pagina sottostante non scorre */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -24,7 +32,7 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   color: var(--c-text);
-  background: var(--c-ivory);
+  background: var(--c-bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: clip;

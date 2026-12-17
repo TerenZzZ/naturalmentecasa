@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import type { CategoryIcon } from '@/types'
+import type { FamilyIcon } from '@/types'
 
 type UiIcon = 'search' | 'chevron-down' | 'arrow-right' | 'arrow-left' | 'menu' | 'close'
-export type IconName = UiIcon | CategoryIcon
+export type IconName = UiIcon | FamilyIcon
 
 interface Props {
   name: IconName
@@ -23,6 +23,11 @@ const paths: Record<IconName, { viewBox: string; d: ReactNode }> = {
   boiserie: {
     viewBox: '0 0 64 48',
     d: <><rect x="12" y="4" width="40" height="40" rx="1.5" /><path d="M20 4v40M28 4v40M36 4v40M44 4v40" /><path d="M8 44h48" /></>,
+  },
+  // Porta d'ingresso: telaio, anta a specchiature e maniglia
+  porta: {
+    viewBox: '0 0 64 48',
+    d: <><path d="M20 45V3h24v42" /><rect x="24.5" y="7.5" width="15" height="15" rx="1" /><rect x="24.5" y="26.5" width="15" height="14" rx="1" /><path d="M36 24.5h2.5M14 45h36" /></>,
   },
   // Infisso: telaio con anta e traversi
   infisso: {

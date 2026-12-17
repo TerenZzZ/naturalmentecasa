@@ -1,9 +1,13 @@
-export type CategoryId = 'interni' | 'esterni' | 'pavimenti' | 'pergole'
+/** Ambienti: primo livello dell'offerta (macrocategorie). */
+export type EnvironmentId = 'interni' | 'esterni'
 
-export type CategoryIcon = 'boiserie' | 'infisso' | 'parquet' | 'pergola'
+/** Famiglie di prodotto: secondo livello, ciascuna appartiene a un ambiente. */
+export type FamilyId = 'boiserie' | 'pavimenti' | 'porte-ingresso' | 'infissi' | 'pergole'
+
+export type FamilyIcon = 'boiserie' | 'parquet' | 'porta' | 'infisso' | 'pergola'
 
 export interface ResponsiveImage {
-  /** percorso base in /public senza larghezza ed estensione, es. /images/categorie/interni */
+  /** percorso base in /public senza larghezza ed estensione, es. /images/categorie/boiserie */
   base: string
   /** larghezze generate da scripts/build-images.mjs */
   widths: number[]
@@ -22,24 +26,33 @@ export interface PhotoCredit {
   license: string
 }
 
-export interface Category {
-  id: CategoryId
-  /** titolo del riquadro fotografico */
+export interface Environment {
+  id: EnvironmentId
   title: string
-  /** testo breve del riquadro */
+  /** descrizione breve del riquadro della sezione Interni / Esterni */
   summary: string
-  /** etichetta su due righe della fascia categorie */
-  bandLabel: [string, string]
-  /** sinonimi per la ricerca interna */
-  keywords: string[]
-  icon: CategoryIcon
+  /** introduzione del capitolo dell'ambiente nella pagina */
+  intro: string
   image: ResponsiveImage
   credit: PhotoCredit
-  /** contenuto della scheda di dettaglio in pagina */
-  detail: {
-    heading: string
-    paragraphs: string[]
-  }
+}
+
+export interface Family {
+  id: FamilyId
+  environment: EnvironmentId
+  /** nome della famiglia (menu, fascia, ricerca, modulo) */
+  title: string
+  /** etichetta su due righe della fascia categorie */
+  bandLabel: [string, string]
+  /** titolo editoriale del capitolo, es. "Gli infissi" */
+  chapterTitle: string
+  /** testo del capitolo: breve, senza specifiche tecniche */
+  text: string
+  /** sinonimi per la ricerca interna */
+  keywords: string[]
+  icon: FamilyIcon
+  image: ResponsiveImage
+  credit: PhotoCredit
 }
 
 export interface NavLink {

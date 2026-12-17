@@ -4,6 +4,7 @@ import { mainNav, SECTION, hashLink, site } from '@/data/site'
 import Icon from '@/components/ui/Icon/Icon'
 import NavDropdown from './NavDropdown'
 import SearchDialog from './SearchDialog'
+import { closeOnBackdrop } from './closeOnBackdrop'
 import styles from './Header.module.css'
 
 export default function Header() {
@@ -69,7 +70,12 @@ export default function Header() {
 
       <SearchDialog ref={searchRef} />
 
-      <dialog ref={menuRef} className={`${styles.dialog} ${styles.mobileMenu}`} aria-label="Menu">
+      <dialog
+        ref={menuRef}
+        className={`${styles.dialog} ${styles.mobileMenu}`}
+        aria-label="Menu"
+        onClick={closeOnBackdrop}
+      >
         <div className={styles.dialogHead}>
           <span className={styles.dialogTitle}>Menu</span>
           <button type="button" className={styles.iconButton} onClick={closeMenu} aria-label="Chiudi il menu">

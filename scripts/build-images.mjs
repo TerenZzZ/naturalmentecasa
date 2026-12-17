@@ -9,15 +9,25 @@ const root = path.resolve(import.meta.dirname, '..')
 const src = (...p) => path.join(root, 'assets-src', ...p)
 const out = (...p) => path.join(root, 'public', 'images', ...p)
 
-/** Foto delle categorie: crop opzionale sulla sorgente e leggera uniformazione della temperatura. */
+/**
+ * Foto di ambienti (Interni, Esterni) e famiglie di prodotto: id = nome del file pubblicato.
+ * Crop opzionale sulla sorgente e leggera uniformazione della temperatura.
+ */
 const PHOTOS = [
-  { id: 'interni', file: 'photos/interni-pexels-7214461.jpg', warm: [1.03, 1.0, 0.93] },
-  { id: 'esterni', file: 'photos/esterni-pexels-35609677.jpg', warm: [1.02, 1.0, 0.96] },
+  // ambienti: riquadri della sezione Interni / Esterni
+  { id: 'interni', file: 'photos/ambiente-interni-pexels-11899060.jpg', warm: [1.0, 1.0, 0.97] },
+  { id: 'esterni', file: 'photos/ambiente-esterni-pexels-37588542.jpg', warm: [1.02, 1.0, 0.95] },
+  // famiglie di prodotto
+  { id: 'boiserie', file: 'photos/boiserie-pexels-7214461.jpg', warm: [1.03, 1.0, 0.93] },
   { id: 'pavimenti', file: 'photos/pavimenti-pexels-16101859.jpg', warm: [1, 1, 1] },
+  // il ritaglio a sinistra esclude il numero civico sul montante
+  { id: 'porte-ingresso', file: 'photos/porte-ingresso-pexels-19227220.jpg', warm: [1.02, 1.0, 0.95], crop: { left: 300, top: 0, width: 2100, height: 1600 } },
+  { id: 'infissi', file: 'photos/infissi-pexels-35609677.jpg', warm: [1.02, 1.0, 0.96] },
   // il ritaglio a sinistra esclude una cassa acustica con marchio visibile
   { id: 'pergole', file: 'photos/pergole-pexels-12441656.jpg', warm: [1.04, 1.0, 0.92], crop: { left: 300, top: 0, width: 2100, height: 1600 } },
 ]
-const PHOTO_WIDTHS = [480, 800, 1200]
+// 1600 per i capitoli in pagina su schermi ad alta densità
+const PHOTO_WIDTHS = [480, 800, 1200, 1600]
 const HERO_WIDTHS = [800, 1200, 1774]
 
 const manifest = { hero: {}, photos: {} }
@@ -60,7 +70,7 @@ const mark = await logo.clone().extract({ left: 0, top: 0, width: 48, height: 44
 const square = sharp({ create: { width: 52, height: 52, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: mark, left: 2, top: 4 }])
 const squareBuf = await square.png().toBuffer()
 await sharp(squareBuf).resize(32, 32).png().toFile(path.join(root, 'public', 'favicon-32.png'))
-await sharp(squareBuf).resize(180, 180, { kernel: 'lanczos3' }).flatten({ background: '#f9f4ef' }).png().toFile(path.join(root, 'public', 'apple-touch-icon.png'))
+await sharp(squareBuf).resize(180, 180, { kernel: 'lanczos3' }).flatten({ background: '#ede3d6' }).png().toFile(path.join(root, 'public', 'apple-touch-icon.png'))
 
 
 console.log(JSON.stringify(manifest, null, 2))

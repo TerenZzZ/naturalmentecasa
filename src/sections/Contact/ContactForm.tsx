@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router'
-import { categories, categoryById } from '@/data/categories'
+import { families, familyById } from '@/data/categories'
 import Icon from '@/components/ui/Icon/Icon'
 import { contactEndpoint, sendContactRequest } from './sendContactRequest'
 import styles from './Contact.module.css'
@@ -11,7 +11,7 @@ export default function ContactForm() {
   const id = useId()
   const [params] = useSearchParams()
   const fromLink = params.get('interesse') ?? ''
-  const [interest, setInterest] = useState(categoryById(fromLink) ? fromLink : '')
+  const [interest, setInterest] = useState(familyById(fromLink) ? fromLink : '')
   const [status, setStatus] = useState<Status>('idle')
   const enabled = Boolean(contactEndpoint)
 
@@ -19,7 +19,7 @@ export default function ContactForm() {
   const [linked, setLinked] = useState(fromLink)
   if (fromLink !== linked) {
     setLinked(fromLink)
-    if (categoryById(fromLink)) setInterest(fromLink)
+    if (familyById(fromLink)) setInterest(fromLink)
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -68,7 +68,7 @@ export default function ContactForm() {
           <label htmlFor={`${id}-int`}>Interesse</label>
           <select id={`${id}-int`} name="interesse" value={interest} onChange={(e) => setInterest(e.target.value)}>
             <option value="">Seleziona una categoria</option>
-            {categories.map((c) => (
+            {families.map((c) => (
               <option key={c.id} value={c.id}>{c.title}</option>
             ))}
             <option value="altro">Altro / soluzione su misura</option>

@@ -1,6 +1,6 @@
 # NaturalmenteCasa · sito vetrina
 
-Homepage in italiano di NaturalmenteCasa: legno per interni ed esterni, pavimenti, pergole bioclimatiche e richiesta di consulenza.
+Homepage in italiano di NaturalmenteCasa: il legno per gli interni (boiserie, pavimenti) e per gli esterni (porte d’ingresso, infissi, pergole bioclimatiche) e richiesta di consulenza.
 
 Stack: React 19 + TypeScript (strict) + Vite, React Router, CSS Modules con design token in variabili CSS. Nessun backend, CMS o libreria di animazione.
 
@@ -26,44 +26,56 @@ public/images/         immagini generate (AVIF, WebP, JPEG) — non modificarle 
 scripts/build-images.mjs  pipeline immagini (sharp)
 src/
   styles/variables.css design token: palette, tipografia, spazi, raggi
-  data/categories.ts   UNICA raccolta delle categorie (fascia, riquadri, schede, menu, ricerca, modulo)
+  data/categories.ts   UNICA raccolta dell'offerta: ambienti (Interni, Esterni) → famiglie di prodotto
   data/site.ts         dati aziendali, menu principale, ancore delle sezioni, indice di ricerca
   components/layout/   Header (menu a tendina, menu compatto, ricerca), Footer
   components/ui/       ResponsiveImage, Icon (icone lineari disegnate per il sito)
   sections/
     Hero/              scena + gruppo tipografico + HeroAction (quadrato + etichetta bicolore)
-    CategoryBand/      fascia categorie con voce attiva (scroll-spy)
-    Inspiration/       colonna editoriale + fila scorrevole di PhotoCard
-    Products/          schede di dettaglio in pagina (#prodotto-<id>)
+    CategoryBand/      fascia categorie raggruppata per ambiente; voce selezionata = capitolo in vista o ultimo raggiunto
+    Environments/      Ispirazione e progetti: colonna editoriale + riquadri Interni / Esterni (#progetti)
+    Products/          capitoli degli ambienti (#interni, #esterni) con indice e capitoli delle famiglie (#prodotto-<id>)
     Contact/           Chi siamo + modulo di consulenza
   pages/               HomePage, NotFoundPage
   test/HeroBoardPage   vista di prova della hero (solo sviluppo)
 ```
 
-## Aggiungere una categoria
+## Struttura dell'offerta
+
+```
+Interni   → Boiserie e rivestimenti · Pavimenti e parquet
+Esterni   → Porte d'ingresso · Infissi · Pergole bioclimatiche
+```
+
+Sono elencate solo le famiglie confermate. "Porte interne" è prevista fra gli Interni ma va aggiunta solo dopo
+conferma del cliente, con testo e fotografia. Le destinazioni sono ancore della homepage generate da
+`environmentAnchor` e `familyAnchor` (`categories.ts`): per passare a pagine dedicate basta cambiare quelle funzioni.
+
+## Aggiungere una famiglia di prodotto
 
 1. Copia la foto originale in `assets-src/photos/` e aggiungi una voce a `PHOTOS` in `scripts/build-images.mjs`
-   (eventuale `crop` per escludere marchi o elementi indesiderati, `warm` per uniformare la temperatura).
+   (eventuale `crop` per escludere marchi, numeri civici o elementi indesiderati, `warm` per uniformare la temperatura).
 2. `npm run images`.
-3. Aggiungi l'id al tipo `CategoryId` (e, se serve, una nuova icona a `CategoryIcon` e in `components/ui/Icon/Icon.tsx`).
-4. Aggiungi l'oggetto in `src/data/categories.ts`: titolo, testo breve, etichetta su due righe della fascia,
-   immagine (dimensioni della variante 1200 px, testo alternativo, `focus` per l'inquadratura), crediti, dettaglio.
+3. Aggiungi l'id al tipo `FamilyId` (e, se serve, una nuova icona a `FamilyIcon` e in `components/ui/Icon/Icon.tsx`).
+4. Aggiungi l'oggetto a `families` in `src/data/categories.ts`: ambiente, nome, etichetta su due righe della fascia,
+   titolo del capitolo, testo breve, parole chiave, foto (dimensioni della variante 1600 px, testo alternativo,
+   `focus` per l'inquadratura) e crediti.
 
-Fascia, riquadri, schede, menu "Prodotti", ricerca e campo "Interesse" del modulo si aggiornano da soli.
-La fascia è pensata per 4 voci su desktop; con 5 o più ridurre `padding` delle voci in `CategoryBand.module.css`.
+Fascia, riquadri, indice e capitoli, menu "Prodotti", ricerca, campo "Interesse" del modulo e crediti si aggiornano
+da soli. Il capitolo sceglie la composizione dalla foto (orizzontale 3:2 o verticale 4:5) e alterna il lato.
 
 ## Sostituire una foto
 
 Sostituisci il file in `assets-src/photos/` (stesso nome, oppure aggiorna `PHOTOS`), lancia `npm run images`
-e aggiorna in `categories.ts` `width`/`height` della variante 1200 px, `alt`, `focus` e `credit`.
+e aggiorna in `categories.ts` `width`/`height` della variante 1600 px, `alt`, `focus` e `credit`.
 Registra provenienza e licenza in `assets-src/photos/CREDITS.md`.
 
 ## Modificare i testi
 
 - Hero: `src/sections/Hero/Hero.tsx` (le righe di H1 e paragrafo sono separate per riprodurre gli a capo della tavola).
-- Categorie e schede: `src/data/categories.ts`.
+- Ambienti e famiglie (riquadri, introduzioni dei capitoli, testi): `src/data/categories.ts`.
 - Menu, claim, descrizione, dati aziendali: `src/data/site.ts`.
-- Ispirazione e progetti: `src/sections/Inspiration/Inspiration.tsx`.
+- Ispirazione e progetti (titolo e testo introduttivo): `src/sections/Environments/Environments.tsx`.
 - Titolo pagina e meta description: `index.html`.
 
 ## Modulo di consulenza
@@ -92,3 +104,5 @@ cp .env.example .env.local
 - Recapiti, indirizzo, P.IVA, informativa privacy, testi "Chi siamo" e "Servizi".
 - Endpoint per il modulo di consulenza.
 - Foto di lavori reali del cliente (le foto attuali sono di repertorio, licenza Pexels).
+- Conferma della famiglia "Porte interne" (testo e foto) e di eventuali altre famiglie di prodotto.
+- Progetti realizzati: "Esplora i progetti" porta per ora ai capitoli di prodotto.

@@ -9,7 +9,7 @@ import styles from './Contact.module.css'
 export default function Contact() {
   return (
     <section id={SECTION.contact} className={styles.section} aria-labelledby="contatti-title">
-      <div id={SECTION.about} className={styles.about}>
+      <div id={SECTION.about}>
         <p className={styles.eyebrow}>Chi siamo</p>
         <p className={styles.claim}>{site.claim}</p>
         <p className={styles.text}>

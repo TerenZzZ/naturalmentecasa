@@ -25,7 +25,7 @@
 .media {
   overflow: hidden;
   border-radius: var(--r-frame);
-  background: #d9b99c;
+  background: var(--c-scene-fallback);
 }
 
 .img {
@@ -254,7 +254,8 @@
 
   .hero[data-variant='frame'] .content {
     --sq: 56px;
-    padding: var(--sp-6) clamp(4px, 2vw, 24px) 0;
+    /* respiro sotto le azioni: senza, i pulsanti si confondevano con le voci della fascia categorie */
+    padding: var(--sp-6) clamp(4px, 2vw, 24px) var(--sp-5);
   }
 
   .hero[data-variant='frame'] .eyebrow {

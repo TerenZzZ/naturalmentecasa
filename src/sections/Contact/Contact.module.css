@@ -6,11 +6,6 @@
   margin-inline: auto;
   padding: var(--sp-8) var(--page-pad) var(--sp-9);
   border-top: 1px solid var(--c-rule);
-  scroll-margin-top: var(--header-h);
-}
-
-.about {
-  scroll-margin-top: calc(var(--header-h) + var(--sp-6));
 }
 
 .eyebrow {
@@ -41,7 +36,7 @@
 .panel {
   padding: clamp(var(--sp-5), 3vw, var(--sp-7));
   border-radius: var(--r-card);
-  background: var(--c-white);
+  background: var(--c-surface-raised);
   border: 1px solid var(--c-rule);
 }
 
@@ -92,7 +87,7 @@
   width: 100%;
   min-height: 48px;
   padding: var(--sp-3) var(--sp-4);
-  border: 1px solid #8f8a80;
+  border: 1px solid var(--c-field-border);
   border-radius: var(--r-sm);
   background: var(--c-white);
   font-size: 16px;
@@ -111,7 +106,7 @@
 }
 
 .field :user-invalid {
-  border-color: #a3261b;
+  border-color: var(--c-error);
 }
 
 .check {
@@ -133,7 +128,7 @@
 .notice {
   padding: var(--sp-3) var(--sp-4);
   border-radius: var(--r-sm);
-  background: var(--c-ivory-deep);
+  background: var(--c-surface);
   font-size: 14px;
   color: var(--c-text);
 }
@@ -158,8 +153,8 @@
 }
 
 .submit:disabled {
-  background: #a5a28a;
-  color: #2b2a27;
+  background: var(--c-disabled-fill);
+  color: var(--c-text);
   cursor: not-allowed;
 }
 

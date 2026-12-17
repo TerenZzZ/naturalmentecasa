@@ -1,6 +1,6 @@
 import Hero from '@/sections/Hero/Hero'
 import CategoryBand from '@/sections/CategoryBand/CategoryBand'
-import Inspiration from '@/sections/Inspiration/Inspiration'
+import Environments from '@/sections/Environments/Environments'
 import Products from '@/sections/Products/Products'
 import Contact from '@/sections/Contact/Contact'
 
@@ -9,7 +9,7 @@ export default function HomePage() {
     <>
       <Hero />
       <CategoryBand />
-      <Inspiration />
+      <Environments />
       <Products />
       <Contact />
     </>

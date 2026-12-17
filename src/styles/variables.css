@@ -1,22 +1,50 @@
 /*
  * Design token NaturalmenteCasa.
- * Colori campionati in sRGB dai PNG approvati (zone uniformi). Unica fonte per palette,
- * tipografia, spazi e raggi: i moduli CSS usano solo queste variabili.
+ * Unica fonte per palette, tipografia, spazi, raggi e movimento: i moduli CSS usano solo queste variabili.
+ *
+ * Palette "legno" (dicembre 2026): superfici nei toni di rovere chiaro, sabbia e greige caldo al posto
+ * dell'avorio quasi bianco; accenti oliva e legno del marchio invariati. Contrasti misurati (WCAG):
+ * testo ≥ 10:1, paragrafi ≥ 5,9:1, occhielli ≥ 5,1:1 su tutte le superfici; icone legno ≥ 3,8:1.
  */
 :root {
-  /* Palette */
-  --c-ivory: #f9f4ef;          /* fondo pagina */
-  --c-ivory-deep: #f2e9dd;     /* voce attiva fascia categorie */
+  /* Superfici: dalla più chiara alla più scura */
+  --c-surface-raised: #faf5ee;   /* pannelli sollevati: menu, dialoghi, modulo, voce selezionata */
+  --c-surface: #f5ede3;          /* superficie chiara: sezione Interni / Esterni */
+  --c-bg: #ede3d6;               /* fondo pagina: rovere chiaro / sabbia */
+  --c-hover: #e4d8c8;            /* passaggio del cursore su fondo e superfici chiare */
+  --c-surface-contrast: #ddd0bf; /* superficie di contrasto: capitolo Esterni, piè di pagina */
+
+  /* Accenti del marchio */
   --c-olive: #68641e;          /* quadrati azioni, accento */
   --c-olive-strong: #5b5817;   /* pillola header, hover */
   --c-olive-ink: #3d3b0c;      /* testo oliva su fondo chiaro (AA) */
   --c-olive-eyebrow: #575410;  /* occhielli: corretto da #68641e per contrasto AA */
-  --c-anthracite: #1d1c19;     /* titoli */
-  --c-text: #2b2a27;           /* testo corrente / nav */
-  --c-text-muted: #4f4e4b;     /* paragrafi (corretto da #72716e per contrasto AA) */
-  --c-wood: #8a5a2e;           /* icone lineari */
-  --c-rule: #e6dacc;           /* filetti e divisori */
+  --c-wood: #8a5a2e;           /* icone lineari, segni di capitolo */
+
+  /* Testo */
+  --c-anthracite: #1d1c19;     /* titoli (hero invariata) */
+  --c-text: #28241f;           /* testo corrente / nav */
+  --c-text-muted: #51483e;     /* paragrafi: grigio caldo, ≥ 5,9:1 anche sulla superficie di contrasto */
+
+  /* Filetti */
+  --c-rule: #cdbda8;           /* filetti e divisori */
+  --c-rule-strong: #b9a68e;    /* contorno hover della fascia, filetto del piè di pagina */
+
   --c-white: #ffffff;
+  --c-rule-on-photo: rgb(255 255 255 / 0.35); /* filetto sui riquadri fotografici */
+  --c-field-border: #8f8a80;   /* bordo dei campi del modulo (contrasto non testuale ≥ 3:1) */
+  --c-error: #a3261b;          /* campo non valido */
+  --c-disabled-fill: #a5a28a;  /* pulsante pieno disattivato */
+  --c-scene-fallback: #d9b99c; /* tinta della parete hero mostrata prima della foto */
+
+  /* Ombre e velature: tinta antracite (29 28 25) e bruno legno (34 22 11) */
+  --shadow-menu: 0 18px 40px -18px rgb(29 28 25 / 0.28);
+  --shadow-dialog: 0 30px 80px -30px rgb(29 28 25 / 0.45);
+  --c-backdrop: rgb(29 28 25 / 0.4);
+  /* velatura sotto il testo dei riquadri Interni / Esterni: ≥ 0,78 sotto ogni riga, dissolvenza sopra */
+  --c-photo-ink-strong: rgb(34 22 11 / 0.86);
+  --c-photo-ink: rgb(34 22 11 / 0.78);
+  --c-photo-ink-clear: rgb(34 22 11 / 0);
 
   /* Tipografia */
   --font-sans: 'Montserrat Variable', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -27,6 +55,8 @@
   /* il concept ha un margine destro più stretto (x 1430 su 1487) per testata e fascia */
   --page-pad-end: clamp(20px, 3.83vw, 57px);
   --header-h: 63px;
+  /* distanza fra il fondo dell'header sticky e la sezione raggiunta da un'ancora (unica regola: html scroll-padding) */
+  --anchor-offset: calc(var(--header-h) + var(--sp-5));
   --frame-inset: clamp(12px, 1.62vw, 24px);
 
   /* Spazi */
@@ -39,8 +69,11 @@
   --sp-7: 48px;
   --sp-8: 72px;
   --sp-9: 104px;
+  /* respiro fra i capitoli della pagina */
+  --sp-10: 152px;
 
   /* Raggi */
+  --r-xs: 4px;
   --r-sm: 10px;
   --r-md: 16px;
   --r-card: 20px;
@@ -50,17 +83,20 @@
   /* Movimento */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 200ms;
+  /* ingrandimento lento delle foto al passaggio */
+  --dur-slow: 600ms;
   /* riempimento delle azioni hero (quadrato che si allarga a tutto il pulsante) */
   --ease-fill: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fill: 450ms;
 
   /* Focus */
-  --focus-ring: 0 0 0 2px var(--c-ivory), 0 0 0 4px var(--c-olive-ink);
+  --focus-ring: 0 0 0 2px var(--c-bg), 0 0 0 4px var(--c-olive-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur: 0ms;
+    --dur-slow: 0ms;
     --dur-fill: 0ms;
   }
 }

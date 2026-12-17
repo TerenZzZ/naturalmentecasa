@@ -1,5 +1,5 @@
 .footer {
-  background: var(--c-ivory-deep);
+  background: var(--c-surface-contrast);
   color: var(--c-text);
   font-size: 14px;
 }
@@ -32,7 +32,7 @@
 .credits a {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
+  min-height: 44px;
   text-underline-offset: 4px;
 }
 
@@ -59,7 +59,7 @@
   max-width: calc(var(--page-max) + 2 * var(--page-pad));
   margin-inline: auto;
   padding: var(--sp-5) var(--page-pad) var(--sp-6);
-  border-top: 1px solid #d9cbb9;
+  border-top: 1px solid var(--c-rule-strong);
   color: var(--c-text-muted);
 }
 

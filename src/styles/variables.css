@@ -9,7 +9,7 @@
 :root {
   /* Superfici: dalla più chiara alla più scura */
   --c-surface-raised: #faf5ee;   /* pannelli sollevati: menu, dialoghi, modulo, voce selezionata */
-  --c-surface: #f5ede3;          /* superficie chiara: sezione Interni / Esterni */
+  --c-surface: #f5ede3;          /* superficie chiara */
   --c-bg: #ede3d6;               /* fondo pagina: rovere chiaro / sabbia */
   --c-hover: #e4d8c8;            /* passaggio del cursore su fondo e superfici chiare */
   --c-surface-contrast: #ddd0bf; /* superficie di contrasto: capitolo Esterni, piè di pagina */
@@ -28,23 +28,18 @@
 
   /* Filetti */
   --c-rule: #cdbda8;           /* filetti e divisori */
-  --c-rule-strong: #b9a68e;    /* contorno hover della fascia, filetto del piè di pagina */
+  --c-rule-strong: #b9a68e;    /* filetto del piè di pagina */
 
   --c-white: #ffffff;
-  --c-rule-on-photo: rgb(255 255 255 / 0.35); /* filetto sui riquadri fotografici */
   --c-field-border: #8f8a80;   /* bordo dei campi del modulo (contrasto non testuale ≥ 3:1) */
   --c-error: #a3261b;          /* campo non valido */
   --c-disabled-fill: #a5a28a;  /* pulsante pieno disattivato */
   --c-scene-fallback: #d9b99c; /* tinta della parete hero mostrata prima della foto */
 
-  /* Ombre e velature: tinta antracite (29 28 25) e bruno legno (34 22 11) */
+  /* Ombre e velature: tinta antracite (29 28 25) */
   --shadow-menu: 0 18px 40px -18px rgb(29 28 25 / 0.28);
   --shadow-dialog: 0 30px 80px -30px rgb(29 28 25 / 0.45);
   --c-backdrop: rgb(29 28 25 / 0.4);
-  /* velatura sotto il testo dei riquadri Interni / Esterni: ≥ 0,78 sotto ogni riga, dissolvenza sopra */
-  --c-photo-ink-strong: rgb(34 22 11 / 0.86);
-  --c-photo-ink: rgb(34 22 11 / 0.78);
-  --c-photo-ink-clear: rgb(34 22 11 / 0);
 
   /* Tipografia */
   --font-sans: 'Montserrat Variable', 'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -52,12 +47,18 @@
   /* Layout (misure del concept a 1487 px) */
   --page-max: 1352px;
   --page-pad: clamp(20px, 5.3vw, 79px);
-  /* il concept ha un margine destro più stretto (x 1430 su 1487) per testata e fascia */
+  /* il concept ha un margine destro più stretto (x 1430 su 1487) per la testata */
   --page-pad-end: clamp(20px, 3.83vw, 57px);
   --header-h: 63px;
   /* distanza fra il fondo dell'header sticky e la sezione raggiunta da un'ancora (unica regola: html scroll-padding) */
   --anchor-offset: calc(var(--header-h) + var(--sp-5));
   --frame-inset: clamp(12px, 1.62vw, 24px);
+  /* distanza fra il filetto della testata e la cornice della hero */
+  --hero-gap: 21px;
+
+  /* prima schermata (HomePage.module.css): altezza utile sotto la testata e minimo della composizione hero */
+  --fold-h: calc(100svh - var(--header-h));
+  --hero-min-w: 1180px;
 
   /* Spazi */
   --sp-1: 4px;
@@ -79,12 +80,14 @@
   --r-card: 20px;
   --r-frame: 24px;
   --r-pill: 999px;
+  /* miniature fotografiche dei materiali (catalogo): la cornice di selezione aggiunge 3 px al raggio */
+  --r-swatch: 8px;
 
   /* Movimento */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur: 200ms;
-  /* ingrandimento lento delle foto al passaggio */
-  --dur-slow: 600ms;
+  /* sollevamento delle figure della navigazione ambienti */
+  --dur-med: 300ms;
   /* riempimento delle azioni hero (quadrato che si allarga a tutto il pulsante) */
   --ease-fill: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-fill: 450ms;
@@ -96,7 +99,7 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --dur: 0ms;
-    --dur-slow: 0ms;
+    --dur-med: 0ms;
     --dur-fill: 0ms;
   }
 }

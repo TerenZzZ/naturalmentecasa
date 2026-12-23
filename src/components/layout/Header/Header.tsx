@@ -4,7 +4,7 @@ import { mainNav, SECTION, hashLink, site } from '@/data/site'
 import Icon from '@/components/ui/Icon/Icon'
 import NavDropdown from './NavDropdown'
 import SearchDialog from './SearchDialog'
-import { closeOnBackdrop } from './closeOnBackdrop'
+import { closeOnBackdrop } from '@/utils/closeOnBackdrop'
 import styles from './Header.module.css'
 
 export default function Header() {
@@ -30,9 +30,13 @@ export default function Header() {
                 <NavDropdown key={entry.label} group={entry} />
               ) : (
                 <li key={entry.label}>
-                  <Link className={styles.navLink} to={entry.href}>
-                    {entry.label}
-                  </Link>
+                  {entry.href ? (
+                    <Link className={styles.navLink} to={entry.href}>
+                      {entry.label}
+                    </Link>
+                  ) : (
+                    <span className={`${styles.navLink} ${styles.pending}`}>{entry.label}</span>
+                  )}
                 </li>
               ),
             )}
@@ -90,19 +94,27 @@ export default function Header() {
                   <span className={styles.mobileGroup}>{entry.label}</span>
                   <ul role="list">
                     {entry.items.map((item) => (
-                      <li key={item.href + item.label}>
-                        <Link className={styles.mobileSub} to={item.href} onClick={closeMenu}>
-                          {item.label}
-                        </Link>
+                      <li key={item.label}>
+                        {item.href ? (
+                          <Link className={styles.mobileSub} to={item.href} onClick={closeMenu}>
+                            {item.label}
+                          </Link>
+                        ) : (
+                          <span className={`${styles.mobileSub} ${styles.pending}`}>{item.label}</span>
+                        )}
                       </li>
                     ))}
                   </ul>
                 </li>
               ) : (
                 <li key={entry.label}>
-                  <Link className={styles.mobileLink} to={entry.href} onClick={closeMenu}>
-                    {entry.label}
-                  </Link>
+                  {entry.href ? (
+                    <Link className={styles.mobileLink} to={entry.href} onClick={closeMenu}>
+                      {entry.label}
+                    </Link>
+                  ) : (
+                    <span className={`${styles.mobileLink} ${styles.pending}`}>{entry.label}</span>
+                  )}
                 </li>
               ),
             )}

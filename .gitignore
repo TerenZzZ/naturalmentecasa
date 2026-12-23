@@ -31,3 +31,5 @@ dist/
 .idea/
 .DS_Store
 *.local
+# Blender: file intermedi rigenerabili (cotture, ombre, inquadratura)
+art/blender/build/

@@ -1,0 +1,115 @@
+/* Scheda prodotto: dialogo del prototipo (760 px, angoli 20 px, foto su fondo sabbia, selettori a pillola). */
+.dialog {
+  width: min(760px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 22px;
+  border: 1px solid var(--c-rule);
+  border-radius: var(--r-card);
+  background: var(--c-surface-raised);
+  color: var(--c-text);
+  box-shadow: var(--shadow-dialog);
+  overflow-y: auto;
+}
+
+.dialog::backdrop {
+  background: var(--c-backdrop);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+
+.title {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  color: var(--c-anthracite);
+}
+
+.finish {
+  font-weight: 500;
+  color: var(--c-text-muted);
+}
+
+.close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--c-anthracite);
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.close:hover,
+.close:focus-visible {
+  background: var(--c-hover);
+}
+
+/* riquadro ad altezza fissa: ambientazione (16:9) e viste dall'alto (4:3) intere, senza salti */
+.photoFrame {
+  height: clamp(220px, 48vh, 480px);
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--c-bg);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: photo-in var(--dur-med) var(--ease);
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin: var(--sp-3) 0;
+}
+
+/* nella scheda i selettori non hanno contorno, come nel prototipo: resta solo la pillola piena della vista attiva */
+.views > button:not([aria-pressed='true']) {
+  border-color: transparent;
+  background: none;
+}
+
+.views > button:not([aria-pressed='true']):hover {
+  background: var(--c-hover);
+}
+
+.cta {
+  margin-top: var(--sp-1);
+}
+
+@media (max-width: 639px) {
+  .dialog {
+    padding: var(--sp-4);
+  }
+
+  /* riquadro 4:3 sulla larghezza del telefono: le viste dall'alto lo riempiono, l'ambientazione quasi */
+  .photoFrame {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  .views > button {
+    padding-inline: var(--sp-4);
+  }
+}

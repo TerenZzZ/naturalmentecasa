@@ -3,7 +3,8 @@ import { photoCredits } from '@/data/categories'
 import { mainNav, site } from '@/data/site'
 import styles from './Footer.module.css'
 
-const flatNav = mainNav.flatMap((e) => ('items' in e ? [] : [e]))
+// solo voci principali con una destinazione (quelle in attesa di contenuti restano fuori dal piè di pagina)
+const flatNav = mainNav.flatMap((e) => ('items' in e || !e.href ? [] : [{ label: e.label, href: e.href }]))
 
 export default function Footer() {
   return (

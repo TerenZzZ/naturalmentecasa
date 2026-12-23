@@ -1,0 +1,110 @@
+/*
+ * Due colonne equivalenti su due righe comuni:
+ *   riga 1:  (spazio libero)          | Esplora i materiali · selezione
+ *   riga 2:  ricerca + conteggio      | Tutti · miniature · Altri materiali
+ * Il campo di ricerca parte così alla stessa altezza della fila dei controlli. L'esploratore (titolo + fila)
+ * occupa le due righe con subgrid: la distanza fra titolo e fila è il row-gap della fascia.
+ */
+.toolbar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: var(--sp-4) var(--sp-6);
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--c-rule);
+}
+
+.search {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+}
+
+.toolbar > :last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: subgrid;
+}
+
+/* campo leggero e di misura contenuta: lo spazio libero della colonna è voluto */
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: min(100%, 340px);
+  height: 46px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--c-rule-strong);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-raised);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.field:hover {
+  border-color: var(--c-text-muted);
+}
+
+.field:focus-within {
+  border-color: var(--c-text-muted);
+  box-shadow: var(--focus-ring);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+}
+
+.field input::placeholder {
+  color: var(--c-text-muted);
+}
+
+.field input:focus {
+  outline: none;
+}
+
+.fieldIcon {
+  flex: none;
+  color: var(--c-text-muted);
+}
+
+.count {
+  margin-top: var(--sp-3);
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+
+/*
+ * Colonna unica: ricerca e conteggio, poi titolo, miniature e altri materiali.
+ * Stessa soglia della testata compatta: sotto i 1260 px la metà destra (≈ 550 px) non contiene più
+ * "Tutti", tre miniature e "Altri materiali" su una riga, e la fila andrebbe a capo dentro la colonna.
+ */
+@media (max-width: 1259px) {
+  .toolbar {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: var(--sp-6);
+  }
+
+  .search,
+  .toolbar > :last-child {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .toolbar > :last-child {
+    grid-template-rows: none;
+    row-gap: var(--sp-4);
+  }
+}
+
+@media (max-width: 639px) {
+  .field {
+    width: 100%;
+  }
+}

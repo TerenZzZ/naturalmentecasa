@@ -8,6 +8,7 @@ import styles from './Header.module.css'
  * Voce di menu con sottomenu (schema "disclosure"): apertura su click, Invio o Spazio; frecce su/giù,
  * Home e Fine fra le voci; chiusura con Escape (focus restituito al pulsante), click esterno o uscita
  * del focus. Stesso comportamento per tutti i sottomenu, nessuna apertura al solo passaggio del cursore.
+ * Le voci senza destinazione sono testo semplice: non ricevono il focus e le frecce le saltano.
  */
 export default function NavDropdown({ group }: { group: NavGroup }) {
   const [open, setOpen] = useState(false)
@@ -84,11 +85,15 @@ export default function NavDropdown({ group }: { group: NavGroup }) {
       </button>
       <ul id={id} className={styles.menu} hidden={!open} role="list" onKeyDown={onMenuKey}>
         {group.items.map((item) => (
-          <li key={item.href + item.label}>
-            <Link className={styles.menuLink} to={item.href} onClick={() => setOpen(false)}>
-              {item.label}
-              <Icon name="arrow-right" size={16} strokeWidth={1.8} className={styles.menuArrow} />
-            </Link>
+          <li key={item.label}>
+            {item.href ? (
+              <Link className={styles.menuLink} to={item.href} onClick={() => setOpen(false)}>
+                {item.label}
+                <Icon name="arrow-right" size={16} strokeWidth={1.8} className={styles.menuArrow} />
+              </Link>
+            ) : (
+              <span className={styles.menuPending}>{item.label}</span>
+            )}
           </li>
         ))}
       </ul>

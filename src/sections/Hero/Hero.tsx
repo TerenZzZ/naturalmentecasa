@@ -47,7 +47,7 @@ export default function Hero({ variant = 'frame' }: Props) {
             <span className={styles.line}>naturali e duraturi.</span>
           </p>
           <div className={styles.actions}>
-            <HeroAction to={hashLink(SECTION.categories)}>Scopri i prodotti</HeroAction>
+            <HeroAction to={hashLink(SECTION.products)}>Scopri i prodotti</HeroAction>
             <HeroAction to={hashLink(SECTION.contact)}>Richiedi una consulenza</HeroAction>
           </div>
         </div>

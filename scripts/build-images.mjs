@@ -4,6 +4,7 @@
 import { mkdir } from 'node:fs/promises'
 import path from 'node:path'
 import sharp from 'sharp'
+import { buildCatalogImages } from './images/catalog.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const src = (...p) => path.join(root, 'assets-src', ...p)
@@ -14,9 +15,6 @@ const out = (...p) => path.join(root, 'public', 'images', ...p)
  * Crop opzionale sulla sorgente e leggera uniformazione della temperatura.
  */
 const PHOTOS = [
-  // ambienti: riquadri della sezione Interni / Esterni
-  { id: 'interni', file: 'photos/ambiente-interni-pexels-11899060.jpg', warm: [1.0, 1.0, 0.97] },
-  { id: 'esterni', file: 'photos/ambiente-esterni-pexels-37588542.jpg', warm: [1.02, 1.0, 0.95] },
   // famiglie di prodotto
   { id: 'boiserie', file: 'photos/boiserie-pexels-7214461.jpg', warm: [1.03, 1.0, 0.93] },
   { id: 'pavimenti', file: 'photos/pavimenti-pexels-16101859.jpg', warm: [1, 1, 1] },
@@ -59,6 +57,28 @@ for (const p of PHOTOS) {
   const buf = await img.toBuffer()
   manifest.photos[p.id] = await emit(sharp(buf), out('categorie', p.id), PHOTO_WIDTHS)
 }
+
+// Anteprime dei modellini 3D degli ambienti (PNG trasparenti renderizzati da art/blender, vedi
+// docs/category-3d-system.md): AVIF, WebP e PNG di ripiego, tutti con trasparenza.
+const DIORAMAS = ['interni', 'esterni']
+const DIORAMA_WIDTHS = [400, 640, 960, 1280]
+await mkdir(out('ambienti'), { recursive: true })
+manifest.dioramas = {}
+for (const id of DIORAMAS) {
+  const img = sharp(src('ambienti', `${id}.png`))
+  const sizes = []
+  for (const w of DIORAMA_WIDTHS) {
+    const resized = img.clone().resize({ width: w, withoutEnlargement: true })
+    const info = await resized.clone().png({ compressionLevel: 9, palette: false }).toFile(out('ambienti', `${id}-${w}.png`))
+    await resized.clone().webp({ quality: 82, alphaQuality: 90 }).toFile(out('ambienti', `${id}-${w}.webp`))
+    await resized.clone().avif({ quality: 60 }).toFile(out('ambienti', `${id}-${w}.avif`))
+    sizes.push({ width: info.width, height: info.height })
+  }
+  manifest.dioramas[id] = sizes
+}
+
+// Cataloghi (pavimenti per esterni): ambientazione, posa, texture e miniatura di ogni materiale
+manifest.catalogs = await buildCatalogImages({ srcRoot: src('catalogo'), outRoot: out('catalogo'), emit })
 
 // Logo testata (raster provvisorio isolato dal concept: serve l'originale vettoriale)
 const logo = sharp(src('brand', 'logo-header.png'))

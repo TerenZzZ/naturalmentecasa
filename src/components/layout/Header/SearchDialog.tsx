@@ -1,12 +1,10 @@
 import { forwardRef, useId, useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { searchIndex } from '@/data/site'
+import { normalizeSearch as normalize } from '@/utils/normalizeSearch'
 import Icon from '@/components/ui/Icon/Icon'
-import { closeOnBackdrop } from './closeOnBackdrop'
+import { closeOnBackdrop } from '@/utils/closeOnBackdrop'
 import styles from './Header.module.css'
-
-const normalize = (s: string) =>
-  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 
 /**
  * Ricerca nei contenuti della pagina (categorie e sezioni).
@@ -16,7 +14,7 @@ const SearchDialog = forwardRef<HTMLDialogElement>(function SearchDialog(_, ref)
   const [query, setQuery] = useState('')
   const titleId = useId()
   const results = useMemo(() => {
-    const q = normalize(query.trim())
+    const q = normalize(query)
     if (!q) return searchIndex
     // pertinenza: titolo > parole chiave > testo descrittivo
     const score = (r: (typeof searchIndex)[number]) =>

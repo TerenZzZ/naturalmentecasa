@@ -1,0 +1,203 @@
+/*
+ * Navigazione degli ambienti: sul fondo pagina, in continuità con la hero (che lascia già
+ * --frame-inset sotto la cornice); il capitolo Esterni che segue cambia superficie e chiude la fascia.
+ * Nessun bordo né contenitore: modellino, nome e spazio negativo. I modellini hanno base e ombra
+ * proprie (cotte nel render), quindi appoggiano direttamente sul fondo della pagina.
+ * Il padding superiore si somma al respiro già lasciato dalla hero e al margine trasparente del render
+ * (7,5% della cornice, spazio per il sollevamento): da 0 su smartphone a 8 px su desktop.
+ */
+.nav {
+  --gap: clamp(var(--sp-4), 8vw, 112px);
+  --label-h: 24px;
+  padding: clamp(0px, 1vw - 6px, var(--sp-2)) var(--page-pad) clamp(var(--sp-6), 3.5vw, var(--sp-7));
+}
+
+/* lista e canvas condividono lo stesso riferimento: il canvas disegna ogni modellino sopra la sua figura */
+.stage {
+  position: relative;
+}
+
+.list {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap);
+  margin: 0;
+}
+
+/* un'unica area attiva per figura e nome; il padding fa spazio all'anello di focus */
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 0 var(--sp-3);
+  border-radius: var(--r-md);
+  color: var(--c-text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/*
+ * Riquadro della figura, proporzione 5:4 (la cornice del render e della camera 3D): larghezza fissata,
+ * quindi nessuno spostamento del layout né al caricamento dell'anteprima né all'arrivo del 3D.
+ * Su smartphone le due figure restano affiancate a metà della larghezza utile.
+ */
+.figure {
+  display: block;
+  width: min(300px, (100vw - 2 * var(--page-pad) - var(--gap)) / 2);
+  aspect-ratio: 5 / 4;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform var(--dur-med) var(--ease), opacity var(--dur-med) var(--ease);
+}
+
+/*
+ * Prima schermata (da 1260 px, vedi HomePage.module.css): la fascia prende l'altezza lasciata dalla hero e
+ * la figura si ridimensiona su quella (unità del contenitore: la fascia è un contenitore di dimensione),
+ * senza superare metà dell'altezza della hero né 300 px: la hero resta l'elemento dominante.
+ * I due modellini stanno sui terzi della cornice della hero: colonne larghe un terzo della scena,
+ * centrate, figura al centro di ogni colonna. Sotto il nome restano 24 px (12 di area di focus + 12),
+ * come i 21 px fra testata e hero.
+ */
+@media (min-width: 1260px) {
+  .nav {
+    --fig-min: 120px;
+    /* altezza della figura: la fascia meno nome, distanza dal nome e area di focus */
+    --fig-h: clamp(var(--fig-min), min(100cqh - var(--label-h) - var(--sp-2) - var(--sp-3), var(--hero-h) / 2), 300px);
+    container-type: size;
+    flex: 1 1 0;
+    min-height: calc(var(--fig-min) + var(--label-h) + var(--sp-2) + 2 * var(--sp-3));
+    display: grid;
+    align-content: center;
+    padding: 0 0 var(--sp-3);
+  }
+
+  /* colonne larghe un terzo della hero, sotto il suo centro (stesso spostamento della hero) */
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, calc(var(--hero-w) / 3));
+    justify-content: center;
+    gap: 0;
+    translate: var(--hero-shift) 0;
+  }
+
+  .list > li {
+    display: grid;
+    justify-items: center;
+    min-width: 0;
+  }
+
+  /* il collegamento si stringe sul contenuto, mai oltre la colonna */
+  .link {
+    max-width: 100%;
+  }
+
+  .figure {
+    width: calc(var(--fig-h) * 5 / 4);
+    max-width: 100%;
+  }
+}
+
+/* canvas WebGL: solo visivo, non intercetta il puntatore; compare quando ha disegnato il primo fotogramma */
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease);
+}
+
+.nav[data-diorama='ready'] .canvas {
+  opacity: 1;
+}
+
+/* le anteprime restano nel layout (stesso riquadro) e tornano visibili se il 3D viene meno */
+.nav[data-diorama='ready'] .preview {
+  opacity: 0;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: clamp(16px, 0.35vw + 14px, 19px);
+  line-height: var(--label-h);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
+  transition: color var(--dur-med) var(--ease), text-decoration-color var(--dur-med) var(--ease);
+}
+
+/* piccolo indicatore di navigazione: la stessa freccia dei capitoli, appena accennata a riposo */
+.arrow {
+  color: var(--c-wood);
+  transition: transform var(--dur-med) var(--ease), color var(--dur-med) var(--ease);
+}
+
+/*
+ * Passaggio del cursore (solo dispositivi che lo hanno, niente stato appiccicato al tocco) e focus equivalenti.
+ * Il modellino 3D si solleva e s'inclina da sé; senza 3D si solleva l'anteprima.
+ */
+@media (hover: hover) {
+  .nav:not([data-diorama='ready']) .link:hover .preview {
+    transform: translateY(-8px) scale(1.03);
+  }
+
+  .link:hover .label {
+    color: var(--c-olive-ink);
+    text-decoration-color: currentColor;
+  }
+
+  .link:hover .arrow {
+    color: var(--c-olive-ink);
+    transform: translateX(4px);
+  }
+}
+
+.nav:not([data-diorama='ready']) .link:focus-visible .preview {
+  transform: translateY(-8px) scale(1.03);
+}
+
+.link:focus-visible .label {
+  color: var(--c-olive-ink);
+  text-decoration-color: currentColor;
+}
+
+.link:focus-visible .arrow {
+  color: var(--c-olive-ink);
+  transform: translateX(4px);
+}
+
+/* riscontro alla pressione (click o tocco): la figura si abbassa appena */
+.nav:not([data-diorama='ready']) .link:active .preview {
+  transform: translateY(-2px) scale(0.98);
+  transition-duration: var(--dur);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link .preview,
+  .link:hover .preview,
+  .link:focus-visible .preview,
+  .link:active .preview,
+  .link .arrow {
+    transform: none !important;
+  }
+}
+
+/* contrasto forzato: niente sfumature, il canvas lascia il posto alle anteprime */
+@media (forced-colors: active) {
+  .canvas {
+    display: none;
+  }
+
+  .nav[data-diorama='ready'] .preview {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,46 @@
+/*
+ * PRIMA SCHERMATA (da 1260 px di larghezza)
+ * Hero con le azioni e i due modellini degli ambienti stanno insieme nello spazio visibile sotto la testata.
+ * Gerarchia: la hero (titolo e azioni principali) domina; la fascia degli ambienti prende circa un quarto
+ * dell'altezza e le figure non superano metà dell'altezza della hero.
+ *
+ * La hero conserva la cornice 1774:645 e si restringe in larghezza solo quanto serve per lasciare
+ * --band-min alla fascia, mai sotto i 1180 px della composizione con il testo sovrapposto. Per evitare
+ * misure "quasi uguali" a un allineamento vicino, entro --snap si aggancia:
+ *   - alla larghezza piena (concept), se le è vicina;
+ *   - altrimenti al filetto della testata, con i bordi allineati ai suoi (il filetto non è centrato: la hero
+ *     si sposta di --hero-shift).
+ * Le condizioni usano clamp() "a gradino": clamp(0px, x * K, V) vale V se x > 0, 0 altrimenti (K grande);
+ * le alternative si sommano con max(). Sugli schermi troppo bassi la fascia scende sotto la piega
+ * (figura minima 120 px). 100cqw = larghezza della pagina (.fold è il contenitore).
+ * Sotto i 1260 px la hero passa (o sta per passare) alla composizione con il testo sotto la scena:
+ * lì le sezioni seguono il flusso normale.
+ *
+ * Valori forniti alle sezioni: --hero-w, --hero-shift, --hero-h (Hero.module.css, EnvironmentNav.module.css).
+ */
+@media (min-width: 1260px) {
+  .fold {
+    --band-min: clamp(176px, 26svh, 280px);
+    --snap: 80px;
+    --k: 1000;
+    --full-w: calc(100cqw - 2 * var(--frame-inset));
+    --rule-w: calc(min(100cqw, var(--page-max) + 2 * var(--page-pad)) - var(--page-pad) - var(--page-pad-end));
+    --fit-w: clamp(var(--hero-min-w), (var(--fold-h) - var(--hero-gap) - var(--frame-inset) - var(--band-min)) * 1774 / 645, var(--full-w));
+    --to-rule: max(var(--fit-w) - var(--rule-w), var(--rule-w) - var(--fit-w));
+    /* condizioni (> 0 = vera) */
+    --is-full: calc(var(--fit-w) - var(--full-w) + var(--snap));
+    --is-rule: min(var(--snap) - var(--to-rule), var(--rule-w) - var(--hero-min-w), -1 * var(--is-full));
+    --is-free: min(max(var(--to-rule) - var(--snap), var(--hero-min-w) - var(--rule-w)), -1 * var(--is-full));
+    --hero-w: max(
+      clamp(0px, var(--is-full) * var(--k), var(--full-w)),
+      clamp(0px, var(--is-rule) * var(--k), var(--rule-w)),
+      clamp(0px, var(--is-free) * var(--k), var(--fit-w)));
+    --hero-shift: clamp(0px, var(--is-rule) * var(--k), (var(--page-pad) - var(--page-pad-end)) / 2);
+    --hero-h: calc(var(--hero-w) * 645 / 1774);
+
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-height: var(--fold-h);
+  }
+}

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { FamilyIcon } from '@/types'
 
-type UiIcon = 'search' | 'chevron-down' | 'arrow-right' | 'arrow-left' | 'menu' | 'close'
+type UiIcon = 'search' | 'chevron-down' | 'arrow-right' | 'arrow-left' | 'menu' | 'close' | 'check'
 export type IconName = UiIcon | FamilyIcon
 
 interface Props {
@@ -19,6 +19,8 @@ const paths: Record<IconName, { viewBox: string; d: ReactNode }> = {
   'arrow-left': { viewBox: '0 0 24 24', d: <path d="M19.5 12h-15m5.5-6-6 6 6 6" /> },
   menu: { viewBox: '0 0 24 24', d: <path d="M4 7h16M4 12h16M4 17h16" /> },
   close: { viewBox: '0 0 24 24', d: <path d="m6 6 12 12M18 6 6 18" /> },
+  // segno di selezione (materiale attivo nel catalogo)
+  check: { viewBox: '0 0 24 24', d: <path d="m5 12.5 4.5 4.5L19 7.5" /> },
   // Boiserie: doghe verticali a parete
   boiserie: {
     viewBox: '0 0 64 48',

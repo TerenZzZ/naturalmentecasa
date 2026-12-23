@@ -17,6 +17,8 @@ export interface ResponsiveImage {
   alt: string
   /** inquadratura per object-position nei riquadri */
   focus?: string
+  /** formato di ripiego per i browser senza AVIF/WebP: png per le immagini con trasparenza */
+  fallback?: 'jpg' | 'png'
 }
 
 export interface PhotoCredit {
@@ -26,24 +28,34 @@ export interface PhotoCredit {
   license: string
 }
 
+/**
+ * Modellino 3D di un ambiente (navigazione degli ambienti). Il GLB contiene mesh cotta, ombra e camera;
+ * l'anteprima è il render della stessa scena dalla stessa camera (sostituzione senza salti).
+ * Vedi docs/category-3d-system.md.
+ */
+export interface Diorama {
+  /** GLB servito da /public */
+  model: string
+  /** anteprima statica trasparente (sempre presente: caricamento, assenza di WebGL, movimento ridotto) */
+  preview: ResponsiveImage
+}
+
 export interface Environment {
   id: EnvironmentId
   title: string
-  /** descrizione breve del riquadro della sezione Interni / Esterni */
+  /** descrizione breve, usata dalla ricerca interna */
   summary: string
   /** introduzione del capitolo dell'ambiente nella pagina */
   intro: string
-  image: ResponsiveImage
-  credit: PhotoCredit
+  /** modellino della navigazione degli ambienti sotto la hero */
+  diorama: Diorama
 }
 
 export interface Family {
   id: FamilyId
   environment: EnvironmentId
-  /** nome della famiglia (menu, fascia, ricerca, modulo) */
+  /** nome della famiglia (indice del capitolo, ricerca, modulo) */
   title: string
-  /** etichetta su due righe della fascia categorie */
-  bandLabel: [string, string]
   /** titolo editoriale del capitolo, es. "Gli infissi" */
   chapterTitle: string
   /** testo del capitolo: breve, senza specifiche tecniche */
@@ -55,9 +67,10 @@ export interface Family {
   credit: PhotoCredit
 }
 
+/** Voce di navigazione: href null = destinazione non ancora realizzata (voce mostrata senza collegamento). */
 export interface NavLink {
   label: string
-  href: string
+  href: string | null
 }
 
 export interface NavGroup {

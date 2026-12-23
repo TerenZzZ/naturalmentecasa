@@ -1,0 +1,122 @@
+/* Card del prototipo: foto ambientata 1,49:1, fondo chiaro e caldo, angoli arrotondati, "Scopri" a destra. */
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-md);
+  background: var(--c-surface-raised);
+  /* comparsa discreta delle card che rientrano dopo un filtro (nessun ritardo, nessuno spostamento) */
+  animation: card-in var(--dur-med) var(--ease);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* il focus del pulsante si mostra sull'intera card */
+.card:has(.open:focus-visible) {
+  outline: 2px solid var(--c-olive-ink);
+  outline-offset: 3px;
+}
+
+.media {
+  aspect-ratio: 1.49;
+  overflow: hidden;
+  background: var(--c-surface-contrast);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-med) var(--ease);
+}
+
+.card:hover .img,
+.card:has(.open:focus-visible) .img {
+  transform: scale(1.03);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name more'
+    'finish more';
+  align-items: center;
+  column-gap: var(--sp-4);
+  padding: 18px;
+}
+
+.name {
+  grid-area: name;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--c-anthracite);
+}
+
+.open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.open:focus-visible {
+  outline: none;
+}
+
+/* area attiva estesa a tutta la card */
+.open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.finish {
+  grid-area: finish;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+
+.more {
+  grid-area: more;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--c-olive-eyebrow);
+}
+
+.arrow {
+  transition: transform var(--dur) var(--ease);
+}
+
+.card:hover .arrow,
+.card:has(.open:focus-visible) .arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .img,
+  .card:has(.open:focus-visible) .img,
+  .card:hover .arrow,
+  .card:has(.open:focus-visible) .arrow {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .card {
+    border: 1px solid CanvasText;
+  }
+}

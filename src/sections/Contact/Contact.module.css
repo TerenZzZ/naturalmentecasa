@@ -109,19 +109,21 @@
   border-color: var(--c-error);
 }
 
+/* casella di 24 px (WCAG 2.5.8); la riga, etichetta compresa, è alta almeno 44 px e attiva la casella */
 .check {
   display: flex;
   align-items: flex-start;
   gap: var(--sp-3);
+  min-height: 44px;
   font-size: 14px;
   color: var(--c-text-muted);
 }
 
 .check input {
   flex: none;
-  width: 22px;
-  height: 22px;
-  margin: 1px 0 0;
+  width: 24px;
+  height: 24px;
+  margin: 0;
   accent-color: var(--c-olive);
 }
 

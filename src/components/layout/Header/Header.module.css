@@ -46,10 +46,14 @@
   margin-left: 47px;
 }
 
+/*
+ * Cinque voci (il concept ne aveva sei, più brevi): spaziatura fluida da 32 px a 1260 px di finestra
+ * a 50 px da 1440 px in su, così la fila riempie la testata senza mai toccare ricerca e pulsante.
+ */
 .navList {
   display: flex;
   align-items: center;
-  gap: 0 45px;
+  gap: 0 clamp(32px, 10vw - 94px, 50px);
   margin: 0;
 }
 
@@ -98,6 +102,8 @@
   position: absolute;
   top: calc(100% + 4px);
   left: -16px;
+  /* larghezza sulla voce più lunga, così nessuna va a capo */
+  width: max-content;
   min-width: 260px;
   margin: 0;
   padding: var(--sp-2);
@@ -126,6 +132,7 @@
   border-radius: var(--r-sm);
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color var(--dur) var(--ease);
 }
@@ -137,6 +144,31 @@
 
 .menuLink:focus-visible {
   outline-offset: -2px;
+}
+
+/* voce senza destinazione (href null in site.ts): stessa misura delle altre, tono attenuato, nessuno stato interattivo.
+   Vale per il sottomenu (.menuPending) e, con .pending, per le voci principali e il menu mobile. */
+.menuPending {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.menuPending,
+.pending {
+  color: var(--c-text-muted);
+  cursor: default;
+}
+
+/* le voci senza destinazione non mostrano il filetto di passaggio */
+.navLink.pending,
+.mobileLink.pending,
+.mobileSub.pending {
+  text-decoration-color: transparent;
 }
 
 /* freccia che compare al passaggio: indica la destinazione senza spostare il testo */
@@ -361,8 +393,8 @@
   height: 48px;
 }
 
-/* sotto i 1280 px (barra di scorrimento inclusa) voci e pulsante non stanno più su una riga */
-@media (max-width: 1279px) {
+/* sotto i 1260 px (barra di scorrimento inclusa) voci e pulsante non stanno più su una riga */
+@media (max-width: 1259px) {
   .nav {
     display: none;
   }

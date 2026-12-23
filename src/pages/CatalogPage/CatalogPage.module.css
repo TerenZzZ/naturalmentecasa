@@ -1,0 +1,52 @@
+/* Margini allineati al filetto della testata (a destra è più stretto, come nel concept). */
+.page {
+  max-width: calc(var(--page-max) + 2 * var(--page-pad));
+  margin-inline: auto;
+  padding: 0 var(--page-pad-end) var(--sp-8) var(--page-pad);
+}
+
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding-block: var(--sp-1);
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+/* separatore tipografico, letto come decorazione */
+.breadcrumb li + li::before {
+  content: '›' / '';
+  margin-inline: var(--sp-3);
+  color: var(--c-rule-strong);
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur) var(--ease);
+}
+
+.breadcrumb a:hover,
+.breadcrumb a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.breadcrumb [aria-current='page'] {
+  font-weight: 600;
+  color: var(--c-text);
+}
+
+.catalog {
+  margin-top: clamp(var(--sp-6), 4vw, var(--sp-7));
+}

@@ -18,15 +18,16 @@ pergole bioclimatiche; non inventare essenze, certificazioni, prestazioni, lavor
 ## Progetto
 
 Sito vetrina in italiano: il visitatore riconosce il marchio, si orienta fra i prodotti e chiede una consulenza.
-Stack: React + TypeScript strict + Vite, React Router, CSS Modules. Nessun backend, CMS o libreria di animazione.
+Stack: React + TypeScript strict + Vite, React Router, CSS Modules; three + React Three Fiber solo per i modellini
+degli ambienti, in un blocco caricato a richiesta. Nessun backend, CMS o libreria di animazione.
 Comandi: `npm run dev` · `build` (tipi + build) · `lint` · `preview` · `images`. Non esiste ancora un test runner.
 
 ## Architettura software
 
 - Clean Code, DRY, KISS, YAGNI. SOLID dove ha senso in React: componenti a responsabilità singola,
   composizione invece di ereditarietà, dati passati per props tipizzate.
-- Separazione netta: dati in `src/data/` (unica fonte: `categories.ts` alimenta fascia, riquadri, capitoli,
-  menu, ricerca, modulo e crediti), sezioni in `src/sections/`, componenti riusabili in `src/components/`.
+- Separazione netta: dati in `src/data/` (unica fonte dell'offerta: `categories.ts` alimenta navigazione
+  degli ambienti, capitoli, ricerca, modulo e crediti, nell'ordine in pagina; la navigazione principale sta in `site.ts`, `mainNav`), sezioni in `src/sections/`, componenti riusabili in `src/components/`.
 - Offerta su due livelli: ambienti (Interni, Esterni) → famiglie di prodotto. Solo famiglie confermate dal
   cliente; le destinazioni passano da `environmentAnchor` / `familyAnchor`, da sostituire con le pagine
   dedicate quando il sito diventerà multipagina (e-commerce): niente link scritti a mano nei componenti.
@@ -69,20 +70,36 @@ Comandi: `npm run dev` · `build` (tipi + build) · `lint` · `preview` · `imag
 ## Scostamenti voluti dai mockup (non "correggerli" senza chiedere)
 
 - Cornice hero 2,75:1 invece di 2,84:1, per tenere interi marchio e pouf.
+- Prima schermata (dal 23/12/2026, da 1260 px di larghezza): hero con le azioni e i due modellini degli ambienti
+  stanno insieme nello spazio visibile sotto la testata. La hero è l'elemento dominante: mantiene i 2,75:1, lascia
+  alla fascia dei modellini circa un quarto dell'altezza e si restringe solo quanto serve (mai sotto 1180 px),
+  agganciandosi alla larghezza piena o al filetto della testata quando vi è entro 80 px. Le figure non superano
+  metà dell'altezza della hero né 300 px. Regole in `HomePage.module.css` (`.fold`). I modellini stanno sui
+  terzi della hero. Sotto i 1260 px, e sotto ~700 px di altezza, le sezioni seguono il flusso normale.
+- Modellini 3D: nessuna faccia visibile complanare o sovrapposta a un'altra (sfarfallio in movimento); il controllo
+  `art/blender/scripts/qa.py` gira a ogni generazione e deve riportare "nessun conflitto".
 - Carosello hero e icona profilo omessi finché non esistono slide reali e account.
 - Paragrafo e occhiello della hero scuriti rispetto ai PNG per il contrasto AA.
 - Azioni hero: in hover/focus il quadrato oliva si allarga a tutto il pulsante e la scritta diventa bianca.
 - Dati aziendali mancanti restano vuoti e nascosti finché il cliente non li conferma.
-- Fascia categorie raggruppata per ambiente (Interni / Esterni) invece delle voci allo stesso livello; nessuna
-  voce evidenziata a riposo (il concept evidenzia la prima); la voce selezionata è il capitolo in vista o
-  l'ultimo raggiunto. L'hover è solo un contorno, distinto dalla selezione.
-- "Ispirazione e progetti": due grandi riquadri Interni / Esterni al posto della fila scorrevole del concept.
+- Struttura della home (dal 22/12/2026): hero → navigazione degli ambienti (Esterni, Interni: figura isolata
+  con il nome sotto, nessun titolo, testo o contenitore) → capitolo 01 Esterni → capitolo 02 Interni → Chi siamo
+  e contatti. Gli Esterni vengono sempre prima: hanno il maggior peso commerciale (pergole bioclimatiche).
+  Niente fascia categorie con le famiglie (ripeterebbe il menu Prodotti) né sezione "Ispirazione e progetti".
+- Navigazione principale: Prodotti (sottomenu con le quattro famiglie commerciali del cliente), I nostri servizi,
+  Realizzazioni, Chi siamo, Contatti; nomi e ordine indicati dal cliente, da non cambiare senza chiedere.
+  Una voce senza destinazione resta testo non cliccabile, mai un link fittizio.
+- Al posto della fila "Ispirazione e progetti" del concept, la navigazione degli ambienti con due modellini
+  architettonici 3D (dal 22/12/2026): GLB generati da `art/blender/scripts` (mai modificati a mano), stessa camera,
+  luce, scala e plinto per entrambi, luce cotta nelle texture. L'anteprima statica è sempre nel DOM ed è il ripiego
+  (touch, `prefers-reduced-motion`, niente WebGL, errori); il 3D è solo un livello visivo sopra un collegamento HTML.
+  Dettagli in `docs/category-3d-system.md`.
 - Fondo pagina nella palette "legno" invece dell'avorio dei PNG (hero e header invariati nella composizione).
 - Offset delle ancore: un'unica regola (`--anchor-offset` in `html { scroll-padding-top }`), niente `scroll-margin` nelle sezioni.
 
 ## Metodo di lavoro
 
-1. Leggi il codice coinvolto e le regole qui sopra prima di modificare; per hero, fascia e riquadri rileggi anche il brief.
+1. Leggi il codice coinvolto e le regole qui sopra prima di modificare; per hero, header e navigazione degli ambienti rileggi anche il brief.
 2. Valuta gli impatti (componenti condivisi, token, breakpoint) e tocca solo ciò che la richiesta riguarda.
 3. Dopo ogni modifica esegui `npm run build` e `npm run lint`, e i test quando esisteranno.
 4. Per ogni modifica UI verifica nel browser reale, a riposo e negli stati interattivi, almeno a 1440 e 390 px

@@ -9,8 +9,20 @@
 .hero {
   container-type: inline-size;
   container-name: hero;
-  padding-inline: var(--frame-inset);
-  margin-top: 21px;
+  /* stesso margine ai lati e sotto: la cornice resta staccata dalla sezione seguente, su superficie diversa */
+  padding: 0 var(--frame-inset) var(--frame-inset);
+  margin-top: var(--hero-gap);
+}
+
+/* prima schermata: larghezza e posizione date dalla home (HomePage.module.css, --hero-w e --hero-shift) */
+@media (min-width: 1260px) {
+  .hero[data-variant='frame'] {
+    /* senza la home intorno: larghezza piena con il margine della cornice, come sotto i 1260 px */
+    --w: var(--hero-w, calc(100% - 2 * var(--frame-inset)));
+    width: var(--w);
+    margin-left: calc((100% - var(--w)) / 2 + var(--hero-shift, 0px));
+    padding-inline: 0;
+  }
 }
 
 .hero[data-variant='board'] {
@@ -254,8 +266,8 @@
 
   .hero[data-variant='frame'] .content {
     --sq: 56px;
-    /* respiro sotto le azioni: senza, i pulsanti si confondevano con le voci della fascia categorie */
-    padding: var(--sp-6) clamp(4px, 2vw, 24px) var(--sp-5);
+    /* respiro sotto le azioni prima del cambio di superficie della sezione seguente */
+    padding: var(--sp-6) clamp(4px, 2vw, 24px) var(--sp-7);
   }
 
   .hero[data-variant='frame'] .eyebrow {
